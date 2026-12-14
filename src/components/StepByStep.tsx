@@ -77,7 +77,9 @@ export function StepByStep({ steps, checks = [], result, startAll = false, initi
                   {isCheck ? '✓' : i + 1}
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <h4>{s.title}</h4>
+                  <h4>
+                    <InlineText text={s.title} />
+                  </h4>
                   {s.why && (
                     <p className="why">
                       <InlineText text={s.why} />
