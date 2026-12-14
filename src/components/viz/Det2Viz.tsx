@@ -120,10 +120,10 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
         <p>{CAPTIONS[phase]}</p>
         {nums && (
           <motion.div key={phase} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-            {phase === 1 && <Tex>{`\\color{#0891b2}{${parsed[0]!.toTex()} \\times ${parsed[3]!.toTexParen()} = ${nums.main.toTex()}}`}</Tex>}
+            {phase === 1 && <Tex>{`\\color{#0e7490}{${parsed[0]!.toTex()} \\times ${parsed[3]!.toTexParen()} = ${nums.main.toTex()}}`}</Tex>}
             {phase === 2 && <Tex>{`\\color{#7c3aed}{${parsed[2]!.toTex()} \\times ${parsed[1]!.toTexParen()} = ${nums.other.toTex()}}`}</Tex>}
             {phase === 3 && (
-              <Tex>{`D = \\color{#0891b2}{${nums.main.toTex()}} - \\color{#7c3aed}{${nums.other.toTexParen()}} = \\mathbf{${nums.d.toTex()}}`}</Tex>
+              <Tex>{`D = \\color{#0e7490}{${nums.main.toTex()}} - \\color{#7c3aed}{${nums.other.toTexParen()}} = \\mathbf{${nums.d.toTex()}}`}</Tex>
             )}
           </motion.div>
         )}

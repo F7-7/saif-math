@@ -2841,3 +2841,42 @@ details.more[open] {
   font-size: var(--fs-xs);
   color: var(--ink-3);
 }
+
+/* Colour-coded worked solutions */
+.hl {
+  font-weight: 700;
+}
+.hl-plus {
+  color: #0e7490;
+}
+.hl-minus {
+  color: #7c3aed;
+}
+.hl-pick {
+  color: #c2410c;
+}
+.color-legend {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+.color-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.color-legend i {
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  border-radius: 3px;
+  flex: none;
+}
+.steps .step.current {
+  box-shadow: 0 0 0 2px var(--blue-400);
+  transition: box-shadow 200ms ease;
+}

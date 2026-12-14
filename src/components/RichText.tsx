@@ -24,10 +24,17 @@ function isolateNumbers(text: string, keyBase: string): ReactNode[] {
 }
 
 function inline(text: string, keyBase: string): ReactNode[] {
-  const parts = text.split(/(\$[^$\n]+\$|\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\))/g);
+  const parts = text.split(/(\$[^$\n]+\$|\[\[(?:plus|minus|pick):[^\]\n]+\]\]|\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\))/g);
   return parts.map((p, i) => {
     const k = `${keyBase}-${i}`;
     if (p.length > 2 && p.startsWith('$') && p.endsWith('$')) return <Tex key={k}>{p.slice(1, -1)}</Tex>;
+    const hl = /^\[\[(plus|minus|pick):([^\]]+)\]\]$/.exec(p);
+    if (hl)
+      return (
+        <span key={k} className={`hl hl-${hl[1]}`}>
+          {hl[2]}
+        </span>
+      );
     if (p.startsWith('**') && p.endsWith('**') && p.length > 4) return <strong key={k}>{inline(p.slice(2, -2), k)}</strong>;
     const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(p);
     if (link) {

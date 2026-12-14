@@ -20,6 +20,26 @@ export const vmatrix = (m: Matrix) =>
 export const bmatrix = (m: Matrix) =>
   `\\begin{bmatrix} ${m.map((r) => r.map((v) => v.toTex()).join(' & ')).join(' \\\\ ')} \\end{bmatrix}`;
 
+/**
+ * Colours used in every worked solution, the same as the lesson's drawings:
+ * main diagonal (+) cyan, other diagonal (−) violet, the element we are working on orange.
+ */
+export const COLOR = { plus: '#0e7490', minus: '#7c3aed', pick: '#c2410c' } as const;
+const paint = (c: string, tex: string) => `\\textcolor{${c}}{${tex}}`;
+const P = (t: string) => paint(COLOR.plus, t);
+const M = (t: string) => paint(COLOR.minus, t);
+const O = (t: string) => paint(COLOR.pick, t);
+
+/** 2×2 determinant with its main diagonal cyan and other diagonal violet. */
+const vmatrix2c = (m: Matrix) => {
+  const [[a, b], [c, d]] = m;
+  return `\\begin{vmatrix} ${P(a.toTex())} & ${M(b.toTex())} \\\\ ${M(c.toTex())} & ${P(d.toTex())} \\end{vmatrix}`;
+};
+
+/** Determinant with one column painted orange (Cramer: the constants column). */
+const vmatrixCol = (m: Matrix, col: number) =>
+  `\\begin{vmatrix} ${m.map((r) => r.map((v, j) => (j === col ? O(v.toTex()) : v.toTex())).join(' & ')).join(' \\\\ ')} \\end{vmatrix}`;
+
 /** Product written the way the textbook does: 4(2)(9), -8(6)(-4). */
 const prodTex = (factors: Rational[]) =>
   factors.map((f, i) => (i === 0 ? f.toTex() : `(${f.toTex()})`)).join('');
@@ -88,13 +108,13 @@ export function det2Steps(m: Matrix): Det2Result {
     steps: [
       {
         title: 'القاعدة: القطر الرئيس − القطر الآخر',
-        why: 'نضرب رقمي القطر الرئيس، ونطرح منه ضرب رقمي القطر الآخر.',
-        tex: `${vmatrix(m)} = ${a.toTex()}(${d.toTex()}) - ${c.toTex()}(${b.toTex()})`,
+        why: `نضرب رقمي [[plus:القطر الرئيس]]، ونطرح منه ضرب رقمي [[minus:القطر الآخر]].`,
+        tex: `${vmatrix2c(m)} = ${P(`${a.toTex()}(${d.toTex()})`)} - ${M(`${c.toTexParen()}(${b.toTex()})`)}`,
       },
       {
         title: 'نحسب كل حاصل ضرب',
-        why: `القطر الرئيس: $${a.toTex()} \\times ${d.toTexParen()} = ${main.toTex()}$، والقطر الآخر: $${c.toTex()} \\times ${b.toTexParen()} = ${other.toTex()}$.`,
-        tex: `= ${minusTex(main, other)}`,
+        why: `القطر الرئيس: $${P(`${a.toTex()} \\times ${d.toTexParen()} = ${main.toTex()}`)}$، والقطر الآخر: $${M(`${c.toTex()} \\times ${b.toTexParen()} = ${other.toTex()}`)}$.`,
+        tex: `= ${P(main.toTex())} - ${M(other.toTexParen())}`,
       },
       {
         title: 'نبسِّط',
@@ -168,17 +188,17 @@ export function det3Diagonal(m: Matrix): Det3DiagonalResult {
       {
         title: 'الخطوة 2: حاصل ضرب عناصر القطر الرئيس وموازياته',
         why: 'نضرب كل ثلاثة عناصر على خط مائل نازل، ثم نجمع النواتج.',
-        tex: `${down.map((p) => `${prodTex(p.factors)} = ${p.value.toTex()}`).join(' \\qquad ')} \\\\[4pt] ${sumTex(down)} = ${sumDown.toTex()}`,
+        tex: P(`${down.map((p) => `${prodTex(p.factors)} = ${p.value.toTex()}`).join(' \\qquad ')} \\\\[4pt] ${sumTex(down)} = ${sumDown.toTex()}`),
       },
       {
         title: 'الخطوة 3: حاصل ضرب عناصر القطر الآخر وموازياته',
         why: 'نضرب كل ثلاثة عناصر على خط مائل صاعد (نبدأ من الصف الأخير)، ثم نجمع.',
-        tex: `${up.map((p) => `${prodTex(p.factors)} = ${p.value.toTex()}`).join(' \\qquad ')} \\\\[4pt] ${sumTex(up)} = ${sumUp.toTex()}`,
+        tex: M(`${up.map((p) => `${prodTex(p.factors)} = ${p.value.toTex()}`).join(' \\qquad ')} \\\\[4pt] ${sumTex(up)} = ${sumUp.toTex()}`),
       },
       {
         title: 'الخطوة 4: اطرح ناتج الخطوة 3 من ناتج الخطوة 2',
-        why: 'نواتج الأقطار النازلة موجبة الإشارة، ونواتج الأقطار الصاعدة تُطرح.',
-        tex: `${minusTex(sumDown, sumUp)} = ${value.toTex()}`,
+        why: `نواتج [[plus:الأقطار النازلة]] موجبة الإشارة، ونواتج [[minus:الأقطار الصاعدة]] تُطرح.`,
+        tex: `${P(sumDown.toTex())} - ${M(sumUp.toTexParen())} = ${value.toTex()}`,
       },
     ],
   };
@@ -201,28 +221,53 @@ export function det3Expansion(m: Matrix): { value: Rational; minors: Rational[];
   ];
   const minors = [det2(M1), det2(M2), det2(M3)];
   const value = a.mul(minors[0]).sub(b.mul(minors[1])).add(c.mul(minors[2]));
-  const nb = b.neg();
-  const coefTex = (k: Rational) => (k.isNegative() ? `(${k.toTex()})` : k.toTex());
-  const signed = (k: Rational, first: boolean) =>
-    first ? k.toTex() : k.isNegative() ? `- ${k.abs().toTex()}` : `+ ${k.toTex()}`;
+  const terms = [a.mul(minors[0]), b.neg().mul(minors[1]), c.mul(minors[2])];
+  const signedTerm = (t: Rational) => (t.isNegative() ? `- ${t.abs().toTex()}` : `+ ${t.toTex()}`);
+  const NAMES = ['الأولى', 'الثانية', 'الثالثة'];
+
+  /** One small determinant, worked exactly like a 2×2 in the lesson. */
+  const minorStep = (Mx: Matrix, k: number, el: Rational): Step => {
+    const [[p, q], [r, t]] = Mx;
+    const main = p.mul(t);
+    const other = r.mul(q);
+    return {
+      title: `المحدِّدة الصغيرة ${NAMES[k]} (للعنصر $${O(el.toTex())}$)`,
+      why: `نحذف صف العنصر $${O(el.toTex())}$ وعموده، ونحل الباقي مثل محدِّدة $2\\times 2$ تمامًا: القطر الرئيس $${P(`${p.toTex()} \\times ${t.toTexParen()} = ${main.toTex()}`)}$، والقطر الآخر $${M(`${r.toTex()} \\times ${q.toTexParen()} = ${other.toTex()}`)}$، ثم نطرح.`,
+      tex: `${vmatrix2c(Mx)} = ${P(`${p.toTex()}(${t.toTex()})`)} - ${M(`${r.toTexParen()}(${q.toTex()})`)} = ${P(main.toTex())} - ${M(other.toTexParen())} = ${minors[k].toTex()}`,
+    };
+  };
+
   return {
     value,
     minors,
     steps: [
       {
+        title: 'أولًا: إشارات الصف الأول + ثم − ثم +',
+        why: 'كل موقع في المحدِّدة له إشارة ثابتة، تتبادل مثل رقعة الشطرنج. نستعمل الصف الأول فقط، فالعنصر الأول يأخذ $+$، والعنصر الأوسط يأخذ $-$، والعنصر الأخير يأخذ $+$.',
+        tex: `\\begin{vmatrix} ${O('\\boxed{+}')} & ${O('\\boxed{-}')} & ${O('\\boxed{+}')} \\\\ - & + & - \\\\ + & - & + \\end{vmatrix}`,
+      },
+      {
         title: 'نفكّ المحدِّدة باستعمال عناصر الصف الأول',
-        why: 'كل عنصر في الصف الأول يُضرب في محدِّدة $2\\times 2$ الناتجة بعد حذف صفه وعموده، والإشارات بالترتيب: $+$ ثم $-$ ثم $+$.',
-        tex: `${vmatrix(m)} = ${a.toTex()}${vmatrix(M1)} - ${coefTex(b)}${vmatrix(M2)} + ${coefTex(c)}${vmatrix(M3)}`,
+        why: `نأخذ كل عنصر من الصف الأول مع إشارته، ونضربه في محدِّدة $2\\times 2$ الصغيرة التي تبقى بعد حذف صفه وعموده. لاحظ الإشارة $-$ قبل العنصر الأوسط $${b.toTex()}$.`,
+        tex: `${vmatrix(m)} = ${O(`+\\,${a.toTex()}`)}${vmatrix(M1)} ${O(`-\\,${b.toTexParen()}`)}${vmatrix(M2)} ${O(`+\\,${c.toTexParen()}`)}${vmatrix(M3)}`,
+      },
+      minorStep(M1, 0, a),
+      minorStep(M2, 1, b),
+      minorStep(M3, 2, c),
+      {
+        title: 'نعوِّض بنواتج المحدِّدات الصغيرة',
+        why: 'نضع ناتج كل محدِّدة صغيرة مكانها، ونُبقي الإشارة التي أمام كل عنصر كما هي.',
+        tex: `= ${O(a.toTex())}${minors[0].toTexParen()} ${O(`-\\,${b.toTexParen()}`)}${minors[1].toTexParen()} ${O(`+\\,${c.toTexParen()}`)}${minors[2].toTexParen()}`,
       },
       {
-        title: 'نحسب محدِّدات الدرجة الثانية',
-        why: `كل محدِّدة صغيرة = حاصل ضرب القطر الرئيس − حاصل ضرب القطر الآخر.`,
-        tex: `${vmatrix(M1)} = ${minors[0].toTex()},\\quad ${vmatrix(M2)} = ${minors[1].toTex()},\\quad ${vmatrix(M3)} = ${minors[2].toTex()}`,
+        title: 'نضرب كل حد مع إشارته',
+        why: `الحد الأوسط: $-${b.toTexParen()} \\times ${minors[1].toTexParen()} = ${terms[1].toTex()}$. تذكّر: سالب × سالب = موجب، وسالب × موجب = سالب.`,
+        tex: `= ${terms[0].toTex()} ${signedTerm(terms[1])} ${signedTerm(terms[2])}`,
       },
       {
-        title: 'نعوِّض ونبسِّط',
-        why: 'نضرب ثم نجمع النواتج الثلاثة.',
-        tex: `= ${signed(a, true)} \\times ${minors[0].toTexParen()} ${signed(nb, false)} \\times ${minors[1].toTexParen()} ${signed(c, false)} \\times ${minors[2].toTexParen()} = ${value.toTex()}`,
+        title: 'نجمع',
+        why: 'نجمع النواتج الثلاثة فنحصل على قيمة المحدِّدة.',
+        tex: `= ${value.toTex()}`,
       },
     ],
   };
@@ -371,8 +416,8 @@ export function cramer(C: Matrix, rhs: Rational[], varNames?: string[]): CramerR
     const dec = !val.isInteger() ? val.toExactDecimal() : null;
     steps.push({
       title: `نوجد ${v}: نستبدل عمود معاملات ${v} بعمود الثوابت`,
-      why: `نضع الثوابت مكان العمود رقم ${k + 1}، نحسب المحدِّدة، ثم نقسم على $|C|$.`,
-      tex: `${v} = \\frac{${vmatrix(replaced[k])}}{|C|} = \\frac{${dets[k].toTex()}}{${detC.toTex()}} = ${val.toTex()}${dec ? ` = ${dec}` : ''}`,
+      why: `نضع [[pick:الثوابت]] مكان العمود رقم ${k + 1}، نحسب المحدِّدة، ثم نقسم على $|C|$.`,
+      tex: `${v} = \\frac{${vmatrixCol(replaced[k], k)}}{|C|} = \\frac{${dets[k].toTex()}}{${detC.toTex()}} = ${val.toTex()}${dec ? ` = ${dec}` : ''}`,
     });
   });
 
