@@ -6,6 +6,23 @@ import { Tex } from './Tex';
  * paragraphs, "- " / "1. " lists, **bold**, `code`, $inline$ and $$display$$ math,
  * and links to pages of this site only ([text](./calc.html)); any other URL stays plain text.
  */
+/**
+ * Plain-text math inside Arabic, such as «(−3, −5)» or «2 − 5 = −3», would be reordered by the
+ * bidi algorithm and read backwards. Runs of numbers, signs and brackets are isolated as LTR.
+ */
+const NUM_RUN = /([(\[]?\s*[−-]?\d[\d.,/×÷+−\-=\s()[\]]*[\d)\]])/g;
+function isolateNumbers(text: string, keyBase: string): ReactNode[] {
+  return text.split(NUM_RUN).map((p, i) =>
+    i % 2 === 1 && /[\s,()=+×÷−-]/.test(p.trim()) ? (
+      <bdi key={`${keyBase}-n${i}`} dir="ltr">
+        {p}
+      </bdi>
+    ) : (
+      <Fragment key={`${keyBase}-n${i}`}>{p}</Fragment>
+    ),
+  );
+}
+
 function inline(text: string, keyBase: string): ReactNode[] {
   const parts = text.split(/(\$[^$\n]+\$|\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\))/g);
   return parts.map((p, i) => {
@@ -30,7 +47,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
           {p.slice(1, -1)}
         </code>
       );
-    return <Fragment key={k}>{p}</Fragment>;
+    return <Fragment key={k}>{isolateNumbers(p, k)}</Fragment>;
   });
 }
 
