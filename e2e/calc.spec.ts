@@ -6,77 +6,83 @@ const open = async (page: Page) => {
   await page.goto('./calc.html');
   await page.evaluate(() => document.fonts.ready);
 };
-const ask = async (page: Page, q: string) => {
-  await page.getByRole('textbox', { name: 'اكتب سؤالك' }).fill(q);
-  await page.getByRole('button', { name: 'حلّ السؤال' }).click();
+const kind = (page: Page, name: string) => page.getByRole('button', { name: new RegExp(`^${name}`) });
+const answer = (page: Page) => page.locator('.sv-answer');
+const boxes = (page: Page) => page.locator('.sv-work input');
+const type = async (page: Page, vals: string[]) => {
+  for (const [i, v] of vals.entries()) await boxes(page).nth(i).fill(v);
 };
-const out = (page: Page) => page.locator('.lab-output');
-/** Shows the whole solution and returns its text. */
-const showAll = async (page: Page) => {
-  await out(page).getByRole('button', { name: 'أظهر الحل كاملًا' }).click();
-  return out(page);
+/** Opens the steps and shows them all; returns the answer card. */
+const allSteps = async (page: Page) => {
+  await answer(page).getByRole('button', { name: 'الخطوات' }).click();
+  await answer(page).getByRole('button', { name: 'أظهر الحل كاملًا' }).click();
+  return answer(page);
 };
 
-test('solver: reads any kind of question and gives the book answer', async ({ page }) => {
+test('solver: greets like the lesson and explains the three steps', async ({ page }) => {
   await open(page);
-
-  await ask(page, '5 -4 8 9');
-  await expect(page.getByRole('tab', { name: 'محدِّدة 2×2' })).toHaveAttribute('aria-selected', 'true');
-  await expect(await showAll(page)).toContainText('77');
-
-  await ask(page, '4 -8 3 -3 2 6 -4 5 9');
-  await expect(await showAll(page)).toContainText('-93');
-
-  await ask(page, 'مساحة المثلث (0,0) (4,12) (-2,8)');
-  await expect(page.getByRole('tab', { name: 'مساحة مثلث' })).toHaveAttribute('aria-selected', 'true');
-  await expect(await showAll(page)).toContainText('28');
-
-  // answers are checked in the TeX source KaTeX keeps beside each formula
-  await ask(page, '5x - 6y = 15, 3x + 4y = -29');
-  await expect(page.getByRole('tab', { name: /^معادلتان/ })).toHaveAttribute('aria-selected', 'true');
-  await expect(await showAll(page)).toContainText('(x, y) = (-3,\\ -5)');
-
-  // Arabic digits and letters, as a student might type them
-  await ask(page, '٥س − ٦ص = ١٥ و ٣س + ٤ص = −٢٩');
-  await expect(await showAll(page)).toContainText('(x, y) = (-3,\\ -5)');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('معكم زميلكم');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('سيف وليد عيسى عواد');
+  await expect(page.locator('.sv-how')).toContainText('اختر نوع السؤال');
+  for (const k of ['محدِّدة الدرجة الثانية', 'محدِّدة الدرجة الثالثة', 'قاعدة كرامر', 'مساحة المثلث']) await expect(kind(page, k)).toBeVisible();
+  await expect(boxes(page)).toHaveCount(4);
+  for (const v of await boxes(page).all()) await expect(v).toHaveValue(''); // empty boxes to fill
 });
 
-test('solver: the student walks the solution one step at a time', async ({ page }) => {
+test('solver: the answer appears as soon as the boxes are filled', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: '5 -4 8 9' }).click();
-  const steps = out(page).locator('ol.steps > li');
-  await expect(steps).toHaveCount(0); // nothing is shown until the student starts
-  await out(page).getByRole('button', { name: 'ابدأ الحل' }).click();
-  await expect(steps).toHaveCount(1);
-  await out(page).getByRole('button', { name: 'الخطوة التالية' }).click();
-  await expect(steps).toHaveCount(2);
-  await expect(out(page).locator('.result-pill')).toHaveCount(0); // the answer waits for the last step
-  await out(page).getByRole('button', { name: 'من البداية' }).click();
-  await expect(steps).toHaveCount(0);
-  // or just the answer
-  await out(page).getByRole('button', { name: 'أظهر الجواب فقط' }).click();
-  await expect(out(page).locator('.result-pill').first()).toContainText('77');
-});
+  await expect(answer(page)).toContainText('اكتب كل الأرقام');
+  await type(page, ['5', '-4', '8', '9']);
+  await expect(answer(page).locator('.result-pill')).toContainText('77');
 
-test('solver: boxes, book examples, singular systems and bad input', async ({ page }) => {
-  await open(page);
-  await page.getByRole('tab', { name: /^3 معادلات/ }).click();
+  await kind(page, 'محدِّدة الدرجة الثالثة').click();
+  await type(page, ['4', '-8', '3', '-3', '2', '6', '-4', '5', '9']);
+  await expect(answer(page).locator('.result-pill')).toContainText('-93');
+
+  await kind(page, 'مساحة المثلث').click();
+  await type(page, ['0', '0', '4', '12', '-2', '8']);
+  await expect(answer(page).locator('.result-pill')).toContainText('28');
+
+  await kind(page, 'قاعدة كرامر').click();
+  await type(page, ['5', '-6', '15', '3', '4', '-29']);
+  await expect(answer(page).locator('.result-pill')).toContainText('(x, y) = (-3,\\ -5)'); // TeX source beside the formula
+
+  await page.getByRole('button', { name: '3 معادلات (x, y, z)' }).click();
   await page.getByRole('button', { name: /مثال 5 من الكتاب/ }).click();
-  await expect(await showAll(page)).toContainText('(x, y, z) = (5,\\ -2,\\ 4)');
+  await expect(answer(page).locator('.result-pill')).toContainText('(x, y, z) = (5,\\ -2,\\ 4)');
+});
 
-  await ask(page, 'x + 2y = 3, 2x + 4y = 6');
-  await expect(await showAll(page)).toContainText('لا يوجد حل وحيد');
+test('solver: steps open with a button and move one press at a time', async ({ page }) => {
+  await open(page);
+  await type(page, ['5', '-4', '8', '9']);
+  const steps = answer(page).locator('ol.steps > li');
+  await expect(steps).toHaveCount(0);
+  await answer(page).getByRole('button', { name: 'الخطوات' }).click();
+  await expect(steps).toHaveCount(1);
+  await page.waitForTimeout(1500);
+  await expect(steps).toHaveCount(1); // never moves by itself
+  await answer(page).getByRole('button', { name: 'الخطوة التالية' }).click();
+  await expect(steps).toHaveCount(2);
+});
 
-  await page.getByRole('tab', { name: 'محدِّدة 2×2' }).click();
-  for (const [i, v] of ['1/2', '0.25', '-3', '4'].entries()) await page.locator('.matrix-input input').nth(i).fill(v);
-  await page.getByRole('button', { name: 'حلّ خطوة خطوة' }).click();
-  await expect(await showAll(page)).toContainText('11'); // ½·4 − (−3)(0.25) = 11/4
+test('solver: fractions, singular systems, bad input, pasted questions', async ({ page }) => {
+  await open(page);
+  await type(page, ['1/2', '0.25', '-3', '4']);
+  await expect(await allSteps(page)).toContainText('11'); // ½·4 − (−3)(0.25) = 11/4
 
-  await page.locator('.matrix-input input').first().fill('abc');
-  await page.getByRole('button', { name: 'حلّ خطوة خطوة' }).click();
-  await expect(page.locator('.input-error')).toBeVisible();
+  await boxes(page).first().fill('abc');
+  await expect(answer(page).getByRole('alert')).toBeVisible();
 
-  await ask(page, '5 4 3');
+  await kind(page, 'قاعدة كرامر').click();
+  await type(page, ['1', '2', '3', '2', '4', '6']);
+  await expect(answer(page)).toContainText('لا يوجد حل وحيد');
+
+  await page.getByRole('textbox', { name: 'أو اكتب سؤالك كاملًا' }).fill('٥س − ٦ص = ١٥ و ٣س + ٤ص = −٢٩');
+  await page.getByRole('button', { name: 'حلّ السؤال' }).click();
+  await expect(answer(page).locator('.result-pill')).toContainText('(x, y) = (-3,\\ -5)');
+
+  await page.getByRole('textbox', { name: 'أو اكتب سؤالك كاملًا' }).fill('5 4 3');
+  await page.getByRole('button', { name: 'حلّ السؤال' }).click();
   await expect(page.locator('.ask-note')).toContainText('وجدت 3 أرقام');
 });
 
@@ -91,9 +97,10 @@ test('solver: fits small screens, no console errors, accessible', async ({ page,
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   if (!isMobile) await page.setViewportSize({ width: 320, height: 720 });
   await open(page);
-  await page.getByRole('tab', { name: /^3 معادلات/ }).click();
+  await kind(page, 'قاعدة كرامر').click();
+  await page.getByRole('button', { name: '3 معادلات (x, y, z)' }).click();
   await page.getByRole('button', { name: /مثال 5 من الكتاب/ }).click();
-  await showAll(page);
+  await allSteps(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   expect(await horizontalOffenders(page)).toEqual([]);
   expect(await smallTargets(page, 24)).toEqual([]);

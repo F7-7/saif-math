@@ -1,6 +1,6 @@
-import { motion, useInView, useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Shuffle } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import { ChevronLeft, ChevronRight, RotateCcw, Shuffle } from 'lucide-react';
+import { useState } from 'react';
 import { det3Diagonal } from '../../math/engine';
 import { toMatrix, type Matrix } from '../../math/rational';
 import { Tex } from '../Tex';
@@ -43,24 +43,6 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
   const M: Matrix = toMatrix(src.m);
   const res = det3Diagonal(M);
   const [phase, setPhase] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.45 });
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    if (inView) setPlaying(true);
-  }, [inView]);
-
-  useEffect(() => {
-    if (!playing) return;
-    if (phase >= LAST) {
-      setPlaying(false);
-      return;
-    }
-    const t = setTimeout(() => setPhase((p) => p + 1), reduce ? 800 : 1150);
-    return () => clearTimeout(t);
-  }, [playing, phase, reduce]);
 
   const activeDown = phase >= 2 && phase <= 4 ? phase - 2 : -1;
   const activeUp = phase >= 6 && phase <= 8 ? phase - 6 : -1;
@@ -71,16 +53,14 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
     return null;
   };
 
-  const go = (p: number) => {
-    setPlaying(false);
-    setPhase(Math.max(0, Math.min(LAST, p)));
-  };
+  // Moves only when the presenter presses a step button.
+  const go = (p: number) => setPhase(Math.max(0, Math.min(LAST, p)));
 
   const prodTex = (factors: { toTex(): string; toTexParen(): string }[]) =>
     factors.map((f, i) => (i === 0 ? f.toTex() : `(${f.toTex()})`)).join('');
 
   return (
-    <div className="viz" ref={ref}>
+    <div className="viz">
       <div className="example-head" style={{ marginBottom: '0.25rem' }}>
         <span className="tag book">{src.label}</span>
         <button
@@ -89,7 +69,6 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
           onClick={() => {
             setSrc({ m: [0, 1, 2].map(() => [rnd(), rnd(), rnd()]), label: 'مصفوفة عشوائية (إثرائي)' });
             setPhase(0);
-            setPlaying(true);
           }}
         >
           <Shuffle size={16} aria-hidden="true" />
@@ -238,15 +217,19 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
 
       <div className="viz-controls">
         <div className="btn-row">
-          <button type="button" className="btn btn-sm btn-primary" onClick={() => (playing ? setPlaying(false) : phase >= LAST ? (setPhase(0), setPlaying(true)) : setPlaying(true))}>
-            {playing ? <Pause size={16} aria-hidden="true" /> : phase >= LAST ? <RotateCcw size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            {playing ? 'إيقاف' : phase >= LAST ? 'أعد التشغيل' : 'تشغيل'}
-          </button>
+          {phase < LAST ? (
+            <button type="button" className="btn btn-sm btn-primary" onClick={() => go(phase + 1)}>
+              خطوة
+              <ChevronLeft size={16} aria-hidden="true" />
+            </button>
+          ) : (
+            <button type="button" className="btn btn-sm btn-primary" onClick={() => go(0)}>
+              <RotateCcw size={16} aria-hidden="true" />
+              من البداية
+            </button>
+          )}
           <button type="button" className="btn btn-sm btn-soft" aria-label="الخطوة السابقة" onClick={() => go(phase - 1)} disabled={phase === 0}>
             <ChevronRight size={18} aria-hidden="true" />
-          </button>
-          <button type="button" className="btn btn-sm btn-soft" aria-label="الخطوة التالية" onClick={() => go(phase + 1)} disabled={phase >= LAST}>
-            <ChevronLeft size={18} aria-hidden="true" />
           </button>
         </div>
         <span className="stepper-count">

@@ -60,6 +60,18 @@ test('lesson is short: one question per section, five in practice, and a way to 
   await expect(page.locator('#solve').getByRole('link', { name: /افتح صفحة الحل/ })).toHaveAttribute('href', /calc\.html$/);
 });
 
+test('drawings move only when the presenter presses «خطوة»', async ({ page }) => {
+  for (const id of ['det2', 'det3']) {
+    const viz = page.locator(`#${id} .viz`).first();
+    await viz.scrollIntoViewIfNeeded();
+    const caption = await viz.locator('p').first().innerText();
+    await page.waitForTimeout(2000);
+    await expect(viz.locator('p').first()).toHaveText(caption); // still on the first frame
+    await viz.getByRole('button', { name: 'خطوة', exact: true }).click();
+    await expect(viz.locator('p').first()).not.toHaveText(caption);
+  }
+});
+
 test('practice: wrong answer, hint, then correct answer', async ({ page }) => {
   const card = page.locator('#practice .challenge').filter({ hasText: 'تمرين 1 ' }).first();
   await card.scrollIntoViewIfNeeded();

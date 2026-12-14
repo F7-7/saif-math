@@ -1,6 +1,6 @@
-import { motion, useInView, useReducedMotion } from 'motion/react';
-import { Pause, Play, RotateCcw } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
 import { det2 } from '../../math/engine';
 import { Rational, type Matrix } from '../../math/rational';
 import { Tex } from '../Tex';
@@ -25,10 +25,6 @@ const CAPTIONS = [
 export function Det2Viz({ initial }: { initial: string[][] }) {
   const [raw, setRaw] = useState<string[]>(initial.flat());
   const [phase, setPhase] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduce = useReducedMotion();
 
   const parsed = raw.map((v) => Rational.parse(v));
   const valid = parsed.every(Boolean);
@@ -40,24 +36,8 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
     : null;
   const nums = m ? { main: m[0][0].mul(m[1][1]), other: m[1][0].mul(m[0][1]), d: det2(m) } : null;
 
-  useEffect(() => {
-    if (inView) setPlaying(true);
-  }, [inView]);
-
-  useEffect(() => {
-    if (!playing) return;
-    if (phase >= PHASES - 1) {
-      setPlaying(false);
-      return;
-    }
-    const t = setTimeout(() => setPhase((p) => p + 1), reduce ? 900 : 1400);
-    return () => clearTimeout(t);
-  }, [playing, phase, reduce]);
-
-  const replay = () => {
-    setPhase(0);
-    setPlaying(true);
-  };
+  // The drawing never moves on its own: the presenter moves it one press at a time.
+  const go = (p: number) => setPhase(Math.max(0, Math.min(PHASES - 1, p)));
 
   const cell = (i: number) => {
     const isMain = i === 0 || i === 3;
@@ -93,7 +73,7 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
   };
 
   return (
-    <div className="viz" ref={ref}>
+    <div className="viz">
       <svg viewBox="0 0 360 210" role="img" aria-label="رسم متحرك لحساب محدِّدة الدرجة الثانية بالقطرين">
         {/* determinant bars */}
         <line x1="52" y1="22" x2="52" y2="188" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
@@ -152,20 +132,19 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
 
       <div className="viz-controls">
         <div className="btn-row">
-          <button type="button" className="btn btn-sm btn-primary" onClick={playing ? () => setPlaying(false) : replay}>
-            {playing ? <Pause size={16} aria-hidden="true" /> : phase === PHASES - 1 ? <RotateCcw size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            {playing ? 'إيقاف' : phase === PHASES - 1 ? 'أعد التشغيل' : 'تشغيل'}
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm btn-soft"
-            disabled={phase >= PHASES - 1}
-            onClick={() => {
-              setPlaying(false);
-              setPhase((p) => Math.min(PHASES - 1, p + 1));
-            }}
-          >
-            خطوة
+          {phase < PHASES - 1 ? (
+            <button type="button" className="btn btn-sm btn-primary" onClick={() => go(phase + 1)}>
+              خطوة
+              <ChevronLeft size={16} aria-hidden="true" />
+            </button>
+          ) : (
+            <button type="button" className="btn btn-sm btn-primary" onClick={() => go(0)}>
+              <RotateCcw size={16} aria-hidden="true" />
+              من البداية
+            </button>
+          )}
+          <button type="button" className="btn btn-sm btn-soft" aria-label="الخطوة السابقة" onClick={() => go(phase - 1)} disabled={phase === 0}>
+            <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>
         <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
@@ -182,8 +161,7 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
                   const next = [...raw];
                   next[i] = e.target.value;
                   setRaw(next);
-                  setPhase(3);
-                  setPlaying(false);
+                  setPhase(0);
                 }}
               />
             ))}
