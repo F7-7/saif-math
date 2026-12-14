@@ -75,6 +75,11 @@ npm run test:e2e     # اختبارات Playwright (الشاشات والتفا�
 BASE_URL=https://<your-site>.netlify.app npx playwright test
 ```
 
+## النشر
+
+- **الحالي — GitHub Pages:** `https://f7-7.github.io/determinant-ai/`. الملف [`.github/workflows/pages.yml`](.github/workflows/pages.yml) يشغّل lint واختبارات الوحدة ثم يبني ويَنشر عند كل push إلى `main`. GitHub Pages استضافة ثابتة بلا دوال خادم، لذلك يُبنى الموقع بالمتغير `VITE_TUTOR_API=off` فيعمل المعلم في الوضع المحلي فقط. سياسة CSP مضمّنة في الصفحة كوسم `<meta>`.
+- **Netlify (اختياري):** اربط المستودع بمشروع Netlify، فيُقرأ `netlify.toml` تلقائيًا (البناء، رؤوس الأمان، الدالة `/api/tutor`). أضف `ANTHROPIC_API_KEY` في متغيرات البيئة لتفعيل وضع الذكاء الاصطناعي.
+
 ## الاختبارات — ما الذي اختُبر فعلًا؟
 
 - **اختبارات الوحدة (vitest):** 32 اختبارًا للمحرّك الرياضي والمعلم المحلي.
@@ -89,7 +94,8 @@ BASE_URL=https://<your-site>.netlify.app npx playwright test
 - **motion** للحركة (مع احترام «تقليل الحركة» في النظام)
 - **KaTeX** لعرض المعادلات (تُعرض من اليسار لليمين داخل صفحة عربية)
 - **IBM Plex Sans Arabic** خطًا عربيًا (مستضاف محليًا)
-- **Netlify** للاستضافة + Netlify Functions لواجهة المعلم الذكي
+- **GitHub Pages** للاستضافة الحالية (نشر تلقائي عبر GitHub Actions عند كل push)
+- **Netlify** جاهز بالكامل (`netlify.toml` + Netlify Function للمعلم الذكي) لمن يريد تفعيل الذكاء الاصطناعي
 
 ```
 src/math/        المحرّك الرياضي (كسور دقيقة، محددات، مساحة، كرامر)

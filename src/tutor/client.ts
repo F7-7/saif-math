@@ -11,8 +11,11 @@ export interface ChatTurn {
 }
 
 const ENDPOINT = '/api/tutor';
+/** Static hosts with no serverless functions (GitHub Pages) build with VITE_TUTOR_API=off. */
+const ENABLED = import.meta.env.VITE_TUTOR_API !== 'off';
 
 export async function aiAvailable(signal?: AbortSignal): Promise<boolean> {
+  if (!ENABLED) return false;
   try {
     const res = await fetch(ENDPOINT, { method: 'GET', headers: { accept: 'application/json' }, signal });
     if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) return false;
