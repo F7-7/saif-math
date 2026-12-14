@@ -59,7 +59,7 @@ test('quick calculator: fractions, singular systems, bad shapes and bad input', 
 test('quick calculator: links back to the lesson', async ({ page }) => {
   await open(page);
   await page.getByRole('link', { name: 'العودة إلى الدرس' }).click();
-  await expect(page.getByRole('button', { name: 'ابدأ', exact: true })).toBeVisible();
+  await expect(page.locator('#welcome h1')).toContainText('سيف وليد عيسى عواد');
 });
 
 test('quick calculator: fits small screens, no console errors, accessible', async ({ page, isMobile }, info) => {

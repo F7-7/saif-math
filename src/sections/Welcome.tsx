@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft } from 'lucide-react';
-import { Fragment, useEffect, useRef } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { Fragment } from 'react';
 import { LESSON } from '../content/book';
 
 /** Strong ease-out for entrances (craft: cubic-bezier(0.22, 1, 0.36, 1)). */
@@ -35,21 +35,9 @@ function GhostDeterminant({ reduce }: { reduce: boolean }) {
   );
 }
 
-export function Welcome({ onStart }: { onStart: () => void }) {
+/** First screen of the page: the greeting. The lesson starts right below it — just scroll. */
+export function Welcome() {
   const reduce = !!useReducedMotion();
-  const cta = useRef<HTMLButtonElement>(null);
-
-  // Lock the page behind the opening; give keyboard users the button once it has appeared.
-  useEffect(() => {
-    const root = document.documentElement;
-    const prev = root.style.overflow;
-    root.style.overflow = 'hidden';
-    const t = window.setTimeout(() => cta.current?.focus({ preventScroll: true }), reduce ? 0 : 1300);
-    return () => {
-      root.style.overflow = prev;
-      window.clearTimeout(t);
-    };
-  }, [reduce]);
 
   const rise = (delay: number) =>
     reduce
@@ -70,21 +58,11 @@ export function Welcome({ onStart }: { onStart: () => void }) {
         };
 
   return (
-    <motion.section
-      className="welcome"
-      aria-labelledby="welcome-title"
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reduce ? 0.2 : 0.55, ease: ENTER }}
-    >
+    <header className="welcome" id="welcome" aria-labelledby="welcome-title">
       <GhostDeterminant reduce={reduce} />
       <div className="welcome-grain" aria-hidden="true" />
 
-      <motion.div
-        className="welcome-inner"
-        exit={reduce ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-18px)' }}
-        transition={{ duration: 0.35, ease: ENTER }}
-      >
+      <div className="welcome-inner">
         <motion.p className="welcome-eyebrow" {...rise(0.15)}>
           <span className="rule" aria-hidden="true" />
           مرحبًا بكم
@@ -116,14 +94,14 @@ export function Welcome({ onStart }: { onStart: () => void }) {
         </motion.div>
 
         <motion.div {...rise(1.25)}>
-          <button ref={cta} type="button" className="welcome-cta" onClick={onStart}>
-            <span>ابدأ</span>
+          <a className="welcome-cue" href="#det2">
+            <span>انزل لبدء الدرس</span>
             <span className="arrow" aria-hidden="true">
-              <ArrowLeft size={20} strokeWidth={2.25} />
+              <ChevronDown size={20} strokeWidth={2.25} />
             </span>
-          </button>
+          </a>
         </motion.div>
-      </motion.div>
+      </div>
 
       <motion.p className="welcome-meta" {...rise(1.45)}>
         <span>{LESSON.subject}</span>
@@ -138,6 +116,6 @@ export function Welcome({ onStart }: { onStart: () => void }) {
           الكتاب ص <bdi dir="ltr">{LESSON.pages}</bdi>
         </span>
       </motion.p>
-    </motion.section>
+    </header>
   );
 }

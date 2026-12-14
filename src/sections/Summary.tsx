@@ -137,7 +137,7 @@ export function Footer() {
               الحاسبة السريعة
             </a>
             {' · '}
-            <a href="#det2" style={{ color: '#93c5fd' }}>
+            <a href="#welcome" style={{ color: '#93c5fd' }}>
               العودة إلى البداية ↑
             </a>
           </p>

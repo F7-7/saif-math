@@ -5,9 +5,8 @@ test.beforeEach(async ({ page }) => {
   await openLesson(page);
 });
 
-test('welcome screen greets, names the student, and «ابدأ» opens the lesson', async ({ page }) => {
-  await page.goto('./');
-  const welcome = page.locator('.welcome');
+test('welcome screen greets, names the student, and scrolling leads straight into the lesson', async ({ page }) => {
+  const welcome = page.locator('#welcome');
   await expect(welcome.getByRole('heading', { level: 1 })).toContainText('معكم زميلكم');
   await expect(welcome.getByRole('heading', { level: 1 })).toContainText('سيف وليد عيسى عواد');
   await expect(welcome).toContainText('مرحبًا بكم');
@@ -15,21 +14,18 @@ test('welcome screen greets, names the student, and «ابدأ» opens the lesso
   await expect(welcome).toContainText("Determinants & Cramer's Rule");
   await expect(welcome).toContainText('الرياضيات');
   await expect(welcome).toContainText('الصف الثاني الثانوي');
-  await expect(page.locator('.tutor-fab')).toHaveCount(0); // nothing else competes with the greeting
-  // the lesson behind the greeting can't be reached by Tab or a screen reader until «ابدأ»
-  expect(await page.evaluate(() => !!document.getElementById('main')?.closest('[inert]'))).toBe(true);
-  const start = page.getByRole('button', { name: 'ابدأ', exact: true });
-  await expect(start).toBeFocused(); // keyboard users can press Enter straight away
-  await page.keyboard.press('Enter');
-  await expect(welcome).toHaveCount(0);
-  await expect(page.locator('#main')).toBeFocused();
-  await expect(page.locator('#det2 h2').first()).toBeInViewport();
-  await expect(page.locator('.tutor-fab')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'ابدأ', exact: true })).toHaveCount(0); // no gate: just scroll
+  // one screen down = the first lesson section
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight));
+  await expect(page.locator('#det2 .section-head')).toBeInViewport();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await welcome.getByRole('link', { name: /انزل لبدء الدرس/ }).click();
+  await expect(page).toHaveURL(/#det2$/);
+  await expect(page.locator('#det2')).toBeInViewport();
 });
 
-test('a shared section link skips the welcome screen', async ({ page }) => {
+test('a shared section link opens that section directly', async ({ page }) => {
   await page.goto('./#cramer');
-  await expect(page.locator('.welcome')).toHaveCount(0);
   await expect(page.locator('#cramer')).toBeInViewport();
 });
 

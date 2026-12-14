@@ -20,13 +20,8 @@ test.describe('responsive layout', () => {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(2200); // let the welcome entrance finish
       await page.screenshot({ path: `screenshots/${info.project.name}/${width}-welcome.png` });
-      const start = page.getByRole('button', { name: 'ابدأ', exact: true });
-      await expect(start).toBeInViewport();
+      await expect(page.getByRole('link', { name: /انزل لبدء الدرس/ })).toBeInViewport();
       expect(await noScrollX(page), 'welcome screen is wider than the viewport').toBeLessThanOrEqual(1);
-      await start.click();
-      await expect(page.locator('.welcome')).toHaveCount(0);
-      await page.waitForTimeout(700);
-      await page.screenshot({ path: `screenshots/${info.project.name}/${width}-top.png` });
       await revealAll(page);
 
       const scrollW = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -59,11 +54,7 @@ test('mobile device — layout, touch targets and screenshot', async ({ page, is
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(2200);
   await page.screenshot({ path: `screenshots/${info.project.name}/device-welcome.png` });
-  expect(await smallTargets(page, 44, '.welcome'), 'welcome start button under 44px').toEqual([]);
-  await page.getByRole('button', { name: 'ابدأ', exact: true }).tap();
-  await expect(page.locator('.welcome')).toHaveCount(0);
-  await page.waitForTimeout(700);
-  await page.screenshot({ path: `screenshots/${info.project.name}/device-top.png` });
+  expect(await smallTargets(page, 44, '.welcome'), 'welcome scroll cue under 44px').toEqual([]);
   await revealAll(page);
   expect(await horizontalOffenders(page)).toEqual([]);
   expect(await smallTargets(page, 24)).toEqual([]);
