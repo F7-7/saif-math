@@ -77,8 +77,19 @@ export function Tutor() {
       setBusy(true);
       try {
         const turns: ChatTurn[] = history.filter((m) => m.id !== 0).map(({ role, content }) => ({ role, content }));
-        const reply = await askAI(turns);
-        setMsgs((m) => [...m, { id: nextId++, role: 'assistant', content: reply, source: 'ai' }]);
+        // one bubble that fills in as the answer streams
+        const id = nextId++;
+        let shown = false;
+        const show = (content: string) => {
+          if (shown) return setMsgs((m) => m.map((x) => (x.id === id ? { ...x, content } : x)));
+          shown = true;
+          setMsgs((m) => [...m, { id, role: 'assistant', content, source: 'ai' }]);
+        };
+        const reply = await askAI(turns, undefined, (soFar) => {
+          setBusy(false);
+          show(soFar);
+        });
+        show(reply);
       } catch {
         const r = localReply(q, local);
         setLocal(r.state);
