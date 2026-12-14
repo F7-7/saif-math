@@ -87,8 +87,8 @@ export function det2Steps(m: Matrix): Det2Result {
     other,
     steps: [
       {
-        title: 'تعريف محدِّدة الدرجة الثانية',
-        why: 'نضرب عنصري القطر الرئيس، ثم نطرح منه حاصل ضرب عنصري القطر الآخر.',
+        title: 'القاعدة: القطر الرئيس − القطر الآخر',
+        why: 'نضرب رقمي القطر الرئيس، ونطرح منه ضرب رقمي القطر الآخر.',
         tex: `${vmatrix(m)} = ${a.toTex()}(${d.toTex()}) - ${c.toTex()}(${b.toTex()})`,
       },
       {
@@ -162,7 +162,7 @@ export function det3Diagonal(m: Matrix): Det3DiagonalResult {
     steps: [
       {
         title: 'الخطوة 1: أعد كتابة العمودين الأول والثاني عن يمين المحدِّدة',
-        why: 'بهذا تكتمل الأقطار الثلاثة في كل اتجاه فنستطيع ضربها مباشرة.',
+        why: 'حتى تكتمل الأقطار الثلاثة في كل اتجاه.',
         tex: extTex,
       },
       {
@@ -342,12 +342,12 @@ export function cramer(C: Matrix, rhs: Rational[], varNames?: string[]): CramerR
   const steps: Step[] = [
     {
       title: 'نكتب مصفوفة المعاملات C',
-      why: 'عناصرها معاملات المتغيرات بعد ترتيب النظام، وعمود الثوابت يبقى منفصلًا.',
+      why: 'نأخذ أرقام المتغيرات فقط، ونترك الثوابت (التي بعد «=») جانبًا.',
       tex: `${systemTex} \\qquad C = ${bmatrix(C)}`,
     },
     {
       title: 'نحسب محدِّدة مصفوفة المعاملات',
-      why: 'قاعدة كرامر لا تعمل إلا إذا كانت $|C| \\neq 0$.',
+      why: 'إذا كانت صفرًا نتوقف، لأننا سنقسم عليها.',
       tex: `|C| = ${vmatrix(C)} = ${detC.toTex()}`,
     },
   ];
@@ -371,7 +371,7 @@ export function cramer(C: Matrix, rhs: Rational[], varNames?: string[]): CramerR
     const dec = !val.isInteger() ? val.toExactDecimal() : null;
     steps.push({
       title: `نوجد ${v}: نستبدل عمود معاملات ${v} بعمود الثوابت`,
-      why: `البسط هو محدِّدة $C$ بعد وضع الثوابت مكان العمود رقم ${k + 1}، والمقام دائمًا $|C|$.`,
+      why: `نضع الثوابت مكان العمود رقم ${k + 1}، نحسب المحدِّدة، ثم نقسم على $|C|$.`,
       tex: `${v} = \\frac{${vmatrix(replaced[k])}}{|C|} = \\frac{${dets[k].toTex()}}{${detC.toTex()}} = ${val.toTex()}${dec ? ` = ${dec}` : ''}`,
     });
   });

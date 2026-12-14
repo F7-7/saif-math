@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, BookOpen, Calculator, FlaskConical, ListChecks } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BookOpen, Footprints, ListChecks } from 'lucide-react';
 import { CALC_URL } from '../tutor/local';
 import { RichText } from '../components/RichText';
 import { Tex } from '../components/Tex';
@@ -7,44 +7,32 @@ import { LESSON } from '../content/book';
 
 const FORMULAS: { title: string; tex: string; note: string }[] = [
   {
-    title: 'محدِّدة الدرجة الثانية',
+    title: 'محدِّدة 2×2',
     tex: '\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - cb',
-    note: 'حاصل ضرب القطر الرئيس ناقص حاصل ضرب القطر الآخر.',
+    note: 'القطر الرئيس ناقص القطر الآخر.',
   },
   {
-    title: 'محدِّدة الدرجة الثالثة (قاعدة الأقطار)',
+    title: 'محدِّدة 3×3 (قاعدة الأقطار)',
     tex: '\\begin{aligned} |A| &= (aei + bfg + cdh) \\\\ &\\quad - (gec + hfa + idb) \\end{aligned}',
-    note: 'أعد كتابة العمودين الأول والثاني، ثم اجمع نواتج الأقطار النازلة واطرح منها نواتج الأقطار الصاعدة.',
-  },
-  {
-    title: 'محدِّدة الدرجة الثالثة (المحدِّدات الصغرى)',
-    tex: '|A| = a\\begin{vmatrix} e & f \\\\ h & i \\end{vmatrix} - b\\begin{vmatrix} d & f \\\\ g & i \\end{vmatrix} + c\\begin{vmatrix} d & e \\\\ g & h \\end{vmatrix}',
-    note: 'انتبه لتبادل الإشارات: + ثم − ثم +.',
+    note: 'انسخ أول عمودين، ثم: الأقطار النازلة ناقص الأقطار الصاعدة.',
   },
   {
     title: 'مساحة المثلث',
     tex: 'A = \\frac{1}{2}\\left|\\,\\begin{vmatrix} a & b & 1 \\\\ c & d & 1 \\\\ e & f & 1 \\end{vmatrix}\\,\\right|',
-    note: 'الرؤوس $(a, b)$ و $(c, d)$ و $(e, f)$؛ نأخذ القيمة المطلقة لأن المساحة لا تكون سالبة.',
+    note: 'كل رأس في صف، ثم نصف المحدِّدة بدون إشارة.',
   },
   {
-    title: 'قاعدة كرامر — متغيران',
-    tex: 'x = \\frac{\\begin{vmatrix} m & b \\\\ n & g \\end{vmatrix}}{|C|},\\quad y = \\frac{\\begin{vmatrix} a & m \\\\ f & n \\end{vmatrix}}{|C|},\\quad |C| \\neq 0',
-    note: 'للنظام $ax + by = m$ و $fx + gy = n$ (بترميز الكتاب)، حيث $C$ مصفوفة المعاملات.',
-  },
-  {
-    title: 'قاعدة كرامر — ثلاثة متغيرات',
-    tex: 'x = \\frac{|C_x|}{|C|},\\quad y = \\frac{|C_y|}{|C|},\\quad z = \\frac{|C_z|}{|C|}',
-    note: '$C_x$ هي $C$ بعد استبدال عمود معاملات $x$ بعمود الثوابت، وهكذا لـ $y$ و $z$.',
+    title: 'قاعدة كرامر',
+    tex: 'x = \\frac{|C_x|}{|C|},\\quad y = \\frac{|C_y|}{|C|},\\quad |C| \\neq 0',
+    note: 'ضع الثوابت مكان عمود المتغير، ثم اقسم على $|C|$.',
   },
 ];
 
 const MISTAKES = [
-  'طرح القطر الرئيس من القطر الآخر بدل العكس (الترتيب: الرئيس − الآخر).',
-  'نسيان الإشارة السالبة عند ضرب عددين سالبين أو عند طرح ناتج سالب: $5(9) - 8(-4) = 45 + 32$.',
-  'نسيان إعادة كتابة العمودين الأول والثاني قبل رسم الأقطار في محدِّدة الدرجة الثالثة.',
-  'نسيان القيمة المطلقة أو العامل $\\tfrac12$ في قانون مساحة المثلث.',
-  'استخدام قاعدة كرامر عندما $|C| = 0$؛ القاعدة لا تنطبق لأن القسمة على صفر غير ممكنة.',
-  'استبدال الصف بدل العمود عند تكوين $C_x$ أو $C_y$.',
+  'الترتيب: القطر الرئيس ناقص الآخر، وليس العكس.',
+  'الإشارات: ناقص في سالب يصير موجبًا: $5(9) - 8(-4) = 45 + 32$.',
+  'نسيان النصف أو نسيان حذف الإشارة السالبة في مساحة المثلث.',
+  'استعمال كرامر و $|C| = 0$، والقسمة على صفر غير ممكنة.',
 ];
 
 export function Summary() {
@@ -53,9 +41,9 @@ export function Summary() {
       <div className="wrap stack-lg">
         <SectionHead
           index="07"
-          title={<span id="summary-title">الملخص السريع</span>}
+          title={<span id="summary-title">الخلاصة</span>}
           en="Cheat sheet"
-          lead="كل قوانين الدرس في مكان واحد، مع الأخطاء التي يقع فيها كثير من الطلاب. راجعها قبل الاختبار."
+          lead="أربعة قوانين وأربعة أخطاء تنتبه لها. هذا كل الدرس."
         />
 
         <div className="formula-grid">
@@ -73,7 +61,7 @@ export function Summary() {
         <div className="grid-2">
           <Reveal className="panel">
             <h3 className="panel-title">
-              <AlertTriangle size={20} aria-hidden="true" /> أخطاء شائعة احذرها
+              <AlertTriangle size={20} aria-hidden="true" /> انتبه لهذه الأخطاء
             </h3>
             <ul className="list">
               {MISTAKES.map((m) => (
@@ -85,22 +73,15 @@ export function Summary() {
           </Reveal>
           <Reveal className="panel" delay={0.08}>
             <h3 className="panel-title">
-              <ArrowLeft size={20} aria-hidden="true" /> ماذا بعد؟
+              <ArrowLeft size={20} aria-hidden="true" /> وبعدها؟
             </h3>
-            <ul className="list">
-              <li>حلّ بقية تمارين الكتاب (ص 88–89) ثم تحقّق من إجاباتك في المختبر.</li>
-              <li>جرّب مصفوفة محدِّدتها صفر في المختبر، ولاحظ لماذا لا تعمل قاعدة كرامر.</li>
-              <li>اسأل أ. سلطان عن أي خطوة لم تتضح لك.</li>
-            </ul>
+            <p className="muted">جرّب الأسئلة الخمسة، أو اكتب أي سؤال من الكتاب في صفحة الحل، واسأل أ. سلطان عن أي خطوة لم تتضح لك.</p>
             <div className="btn-row" style={{ marginTop: '1rem' }}>
-              <a className="btn btn-primary" href="#practice">
-                <ListChecks size={18} aria-hidden="true" /> التحديات
+              <a className="btn btn-primary" href={CALC_URL}>
+                <Footprints size={18} aria-hidden="true" /> حلّ سؤالك
               </a>
-              <a className="btn btn-soft" href="#lab">
-                <FlaskConical size={18} aria-hidden="true" /> المختبر
-              </a>
-              <a className="btn btn-soft" href={CALC_URL}>
-                <Calculator size={18} aria-hidden="true" /> الحاسبة السريعة
+              <a className="btn btn-soft" href="#practice">
+                <ListChecks size={18} aria-hidden="true" /> الأسئلة الخمسة
               </a>
             </div>
           </Reveal>
@@ -134,7 +115,7 @@ export function Footer() {
           <p>جميع الحسابات في الموقع تتم بمحرّك رياضي دقيق يعمل على الكسور مباشرة، وليس بالذكاء الاصطناعي.</p>
           <p>
             <a href={CALC_URL} style={{ color: '#93c5fd' }}>
-              الحاسبة السريعة
+              حلّ سؤالك
             </a>
             {' · '}
             <a href="#welcome" style={{ color: '#93c5fd' }}>

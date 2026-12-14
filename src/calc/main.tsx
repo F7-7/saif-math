@@ -6,10 +6,10 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import { QuickCalc } from './QuickCalc';
+import { Solver } from './Solver';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QuickCalc />
+    <Solver />
   </StrictMode>,
 );

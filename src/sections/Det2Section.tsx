@@ -4,7 +4,7 @@ import { StepByStep } from '../components/StepByStep';
 import { Tex } from '../components/Tex';
 import { Concept, Reveal, SectionHead } from '../components/ui';
 import { Det2Viz } from '../components/viz/Det2Viz';
-import { CHECK_1A, CHECK_1B, EXAMPLE_1A, EXAMPLE_1B, KEY_CONCEPT_2X2 } from '../content/book';
+import { CHECK_1A, EXAMPLE_1A, EXAMPLE_1B, KEY_CONCEPT_2X2 } from '../content/book';
 import { detChallenge } from '../content/factory';
 import { det2Steps, vmatrix } from '../math/engine';
 import { toMatrix } from '../math/rational';
@@ -13,7 +13,6 @@ const ex1a = det2Steps(toMatrix(EXAMPLE_1A));
 const ex1b = det2Steps(toMatrix(EXAMPLE_1B));
 
 const c1a = detChallenge('check-1a', CHECK_1A, { source: 'تحقق من فهمك 1A — ص 83' });
-const c1b = detChallenge('check-1b', CHECK_1B, { source: 'تحقق من فهمك 1B — ص 83' });
 
 export function Det2Section() {
   return (
@@ -26,22 +25,19 @@ export function Det2Section() {
           en="Second-order determinant"
           lead={
             <>
-              <strong>كل مصفوفة مربعة لها محدِّدة</strong>، وتسمى محدِّدة المصفوفة من النوع <bdi>2×2</bdi> محدِّدة الدرجة الثانية. ونرمز لمحدِّدة
-              المصفوفة <bdi>A</bdi> بالرمز <Tex>{'|A|'}</Tex>.
+              المحدِّدة <strong>رقم واحد</strong> نحسبه من مصفوفة مربعة، ونكتبها بين خطين: <Tex>{'|A|'}</Tex>.
             </>
           }
         />
 
         <div className="grid-2">
           <Reveal className="stack">
-            <Concept title="محدِّدة الدرجة الثانية">
+            <Concept title="الفكرة في سطر">
               <dl>
                 <div>
-                  <dt>التعبير اللفظي</dt>
+                  <dt>بالكلام</dt>
                   <dd>
-                    يُرمز لمحدِّدة المصفوفة <Tex>{'\\begin{bmatrix} a & b \\\\ c & d\\end{bmatrix}'}</Tex> بالرمز{' '}
-                    <Tex>{'\\begin{vmatrix} a & b \\\\ c & d\\end{vmatrix}'}</Tex>، وقيمتها تساوي حاصل ضرب عنصري{' '}
-                    <span className="chip-plus">القطر الرئيس</span> مطروحًا منه حاصل ضرب عنصري <span className="chip-minus">القطر الآخر</span>.
+                    اضرب <span className="chip-plus">القطر الرئيس</span>، ثم اطرح منه ضرب <span className="chip-minus">القطر الآخر</span>.
                   </dd>
                 </div>
                 <div>
@@ -61,8 +57,7 @@ export function Det2Section() {
             <div className="note">
               <BookMarked size={18} aria-hidden="true" />
               <p>
-                <strong>القطر الرئيس لمصفوفة مربعة:</strong> جميع العناصر الممتدة من الزاوية اليسرى العليا إلى الزاوية اليمنى السفلى، أي جميع العناصر{' '}
-                <Tex>{'a_{ij}'}</Tex> بحيث <Tex>{'i = j'}</Tex>.
+                <strong>القطر الرئيس</strong> يبدأ من أعلى اليسار وينزل إلى أسفل اليمين.
               </p>
             </div>
           </Reveal>
@@ -114,12 +109,9 @@ export function Det2Section() {
         <Reveal>
           <h3 className="check-title">
             <CheckSquare size={22} aria-hidden="true" />
-            تحقق من فهمك
+            جرّب بنفسك
           </h3>
-          <div className="check-grid">
-            <Challenge data={c1a} compact />
-            <Challenge data={c1b} compact />
-          </div>
+          <Challenge data={c1a} />
         </Reveal>
       </div>
     </section>

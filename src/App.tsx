@@ -1,11 +1,11 @@
 import { MotionConfig } from 'motion/react';
-import { Nav } from './components/Nav';
+import { Nav, SolveFab } from './components/Nav';
 import { Tutor } from './components/Tutor';
 import { CramerSection } from './sections/CramerSection';
 import { Det2Section } from './sections/Det2Section';
 import { Det3Section } from './sections/Det3Section';
-import { Lab } from './sections/Lab';
 import { Practice } from './sections/Practice';
+import { SolveCta } from './sections/SolveCta';
 import { Footer, Summary } from './sections/Summary';
 import { TriangleSection } from './sections/TriangleSection';
 import { Welcome } from './sections/Welcome';
@@ -18,6 +18,7 @@ export default function App() {
         تخطَّ إلى محتوى الدرس
       </a>
       <Nav />
+      <SolveFab />
       <Welcome />
       <main id="main" tabIndex={-1} aria-label="درس المحدِّدات وقاعدة كرامر">
         <Det2Section />
@@ -25,7 +26,7 @@ export default function App() {
         <TriangleSection />
         <CramerSection />
         <Practice />
-        <Lab />
+        <SolveCta />
         <Summary />
       </main>
       <Footer />

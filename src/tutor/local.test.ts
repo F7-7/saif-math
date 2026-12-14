@@ -107,5 +107,6 @@ describe('local tutor — always replies', () => {
 
   it('points to the quick calculator page', () => {
     expect(localReply('أريد الحاسبة السريعة', {}).text).toContain('calc.html');
+    expect(localReply('أريد صفحة الحل', {}).text).toContain('calc.html');
   });
 });

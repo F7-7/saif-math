@@ -31,51 +31,37 @@ export function TriangleSection() {
           pages="85–86"
           title={<span id="area-title">مساحة المثلث بالمحدِّدات</span>}
           en="Area of a triangle"
-          lead="تُستعمل المحدِّدات أيضًا لإيجاد مساحة المثلث: إذا كانت إحداثيات رؤوسه معلومة، تكفي محدِّدة واحدة."
+          lead="إذا عرفت رؤوس المثلث، تحسب مساحته بمحدِّدة واحدة."
         />
 
         <Reveal className="grid-2">
-          <Concept title="مساحة المثلث">
+          <Concept title="الفكرة في سطر">
             <dl>
               <div>
-                <dt>التعبير اللفظي</dt>
+                <dt>بالكلام</dt>
                 <dd>
-                  مساحة المثلث الذي إحداثيات رؤوسه <Tex>{'(a, b),\\ (c, d),\\ (e, f)'}</Tex> هي القيمة المطلقة للمقدار <Tex>{'A'}</Tex>، حيث:
+                  ضع كل رأس في صف، واكتب <bdi>1</bdi> في العمود الأخير. احسب المحدِّدة، ثم خذ <strong>نصفها بدون إشارة سالبة</strong>.
                 </dd>
               </div>
               <div>
+                <dt>بالرموز</dt>
                 <dd>
-                  <Tex block>{'A = \\frac{1}{2}\\begin{vmatrix} a & b & 1 \\\\ c & d & 1 \\\\ e & f & 1 \\end{vmatrix}'}</Tex>
-                </dd>
-              </div>
-              <div>
-                <dt>مثال (الشكل في الكتاب)</dt>
-                <dd>
-                  مساحة المثلث الذي رؤوسه <Tex>{'(-4, 3),\\ (3, 1),\\ (-2, -2)'}</Tex> هي:
-                  <Tex block>{'A = \\frac{1}{2}\\begin{vmatrix} -4 & 3 & 1 \\\\ 3 & 1 & 1 \\\\ -2 & -2 & 1 \\end{vmatrix}'}</Tex>
+                  <Tex block>{'A = \\frac{1}{2}\\left|\\,\\begin{vmatrix} a & b & 1 \\\\ c & d & 1 \\\\ e & f & 1 \\end{vmatrix}\\,\\right|'}</Tex>
                 </dd>
               </div>
             </dl>
           </Concept>
-          <div className="stack">
-            <div className="note">
-              <Info size={18} aria-hidden="true" />
-              <p>
-                <strong>صيغة المساحة:</strong> لاحظ أنه يجب أن تستعمل القيمة المطلقة للمقدار <bdi>A</bdi> حتى تضمن أن المساحة غير سالبة.
-              </p>
-            </div>
-            <div className="note">
-              <Info size={18} aria-hidden="true" />
-              <p>
-                <strong>مساحة المثلث:</strong> لا تختلف قيمة مساحة المثلث باختلاف ترتيب الرؤوس في المحدِّدة، أو بتبديل الصفوف فيها.
-              </p>
-            </div>
+          <div className="note">
+            <Info size={18} aria-hidden="true" />
+            <p>
+              <strong>لماذا بدون إشارة؟</strong> المساحة لا تكون سالبة. وترتيب الرؤوس لا يغيّر المساحة، يغيّر الإشارة فقط.
+            </p>
           </div>
         </Reveal>
 
         <Reveal>
           <h3 className="sub-title" style={{ marginBottom: '1rem' }}>
-            جرّب: حرّك رؤوس المثلث وراقب المحدِّدة
+            حرّك رؤوس المثلث وراقب المساحة
             <span className="tag extra">تجربة تفاعلية</span>
           </h3>
           <TrianglePlane />
@@ -106,7 +92,7 @@ export function TriangleSection() {
         <Reveal>
           <h3 className="check-title">
             <CheckSquare size={22} aria-hidden="true" />
-            تحقق من فهمك
+            جرّب بنفسك
           </h3>
           <Challenge data={c3} />
         </Reveal>

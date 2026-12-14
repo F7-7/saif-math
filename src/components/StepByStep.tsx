@@ -76,7 +76,7 @@ export function StepByStep({ steps, checks = [], result, startAll = false, initi
         <div className="btn-row">
           {!done && (
             <button type="button" className="btn btn-primary" onClick={() => setShown((n) => n + 1)}>
-              الخطوة التالية
+              {shown === 0 ? 'ابدأ الحل' : 'الخطوة التالية'}
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
           )}
@@ -86,8 +86,8 @@ export function StepByStep({ steps, checks = [], result, startAll = false, initi
               أظهر الحل كاملًا
             </button>
           )}
-          {shown > 1 && (
-            <button type="button" className="btn btn-ghost" onClick={() => setShown(1)}>
+          {shown > initial && (
+            <button type="button" className="btn btn-ghost" onClick={() => setShown(Math.min(initial, all.length))}>
               <RotateCcw size={16} aria-hidden="true" />
               من البداية
             </button>

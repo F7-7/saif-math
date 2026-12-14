@@ -1,24 +1,15 @@
-import { AlertTriangle, CheckSquare, Info } from 'lucide-react';
+import { CheckSquare, Info } from 'lucide-react';
 import { Challenge } from '../components/Challenge';
 import { StepByStep } from '../components/StepByStep';
 import { Tex } from '../components/Tex';
 import { Concept, Reveal, SectionHead } from '../components/ui';
 import { CramerViz } from '../components/viz/CramerViz';
-import { CHECK_4A, CHECK_4B, CHECK_5A, CHECK_5B, EXAMPLE_4, EXAMPLE_5 } from '../content/book';
+import { CHECK_4A, EXAMPLE_4, EXAMPLE_5 } from '../content/book';
 import { solveSystem, systemChallenge, sysTex } from '../content/factory';
 
 const ex4 = solveSystem(EXAMPLE_4);
 const ex5 = solveSystem(EXAMPLE_5);
-const singular = { coeffs: [['1', '2'], ['2', '4']], rhs: ['3', '6'], vars: ['x', 'y'] };
-const sing = solveSystem(singular);
-
 const c4a = systemChallenge('check-4a', CHECK_4A, { source: 'تحقق من فهمك 4A — ص 87' });
-const c4b = systemChallenge('check-4b', CHECK_4B, { source: 'تحقق من فهمك 4B — ص 87' });
-const c5a = systemChallenge('check-5a', CHECK_5A, {
-  source: 'تحقق من فهمك 5A — ص 88',
-  explain: 'لاحظ أن الحل هنا كسري بحسب الأعداد المطبوعة في الكتاب.',
-});
-const c5b = systemChallenge('check-5b', CHECK_5B, { source: 'تحقق من فهمك 5B — ص 88' });
 
 export function CramerSection() {
   return (
@@ -31,8 +22,7 @@ export function CramerSection() {
           en="Cramer's Rule"
           lead={
             <>
-              تسمى المصفوفة التي عناصرها معاملات المتغيرات في نظام معادلات بعدة متغيرات (بعد ترتيب النظام){' '}
-              <strong>مصفوفة المعاملات</strong>. ومنها نحل النظام بمحدِّدات فقط.
+              طريقة لحل المعادلات <strong>بالمحدِّدات فقط</strong>. نكتب أرقام x و y في مصفوفة اسمها <strong>مصفوفة المعاملات</strong> <bdi>C</bdi>.
             </>
           }
         />
@@ -40,19 +30,16 @@ export function CramerSection() {
         <Reveal className="grid-2">
           <div className="stack">
             <div className="panel">
-              <p className="panel-title">متى نستعمل قاعدة كرامر؟</p>
+              <p className="panel-title">متى نستعملها؟</p>
               <p style={{ color: 'var(--ink-2)' }}>
-                يمكنك استعمال المحدِّدات لحل أنظمة معادلات: إذا كانت قيمة المحدِّدة لمصفوفة المعاملات <strong>لا تساوي صفرًا</strong> فإن للنظام{' '}
-                <strong>حلًّا وحيدًا</strong>. وإذا كانت قيمة المحدِّدة <strong>صفرًا</strong>، فإما أن يكون للنظام عدد لانهائي من الحلول أو لا حل له.
-                وهنالك طريقة لحل أنظمة المعادلات الخطية تُسمى <strong>قاعدة كرامر</strong>.
+                احسب <Tex>{'|C|'}</Tex> أولًا. إذا <strong>لم تكن صفرًا</strong> فللنظام حل واحد، ونستعمل كرامر. وإذا كانت <strong>صفرًا</strong> فلا نستطيع، لأننا
+                سنقسم عليها.
               </p>
             </div>
-            <Concept title="قاعدة كرامر (نظام معادلتين)">
-              <p style={{ color: 'var(--ink-2)' }}>
-                إذا كانت <Tex>{'C'}</Tex> مصفوفة المعاملات للنظام:
-              </p>
+            <Concept title="القاعدة (معادلتان)">
+              <p style={{ color: 'var(--ink-2)' }}>للنظام:</p>
               <Tex block>{'\\begin{aligned} ax + by &= m \\\\ fx + gy &= n \\end{aligned} \\qquad C = \\begin{bmatrix} a & b \\\\ f & g \\end{bmatrix}'}</Tex>
-              <p style={{ color: 'var(--ink-2)' }}>فإن حل هذا النظام هو:</p>
+              <p style={{ color: 'var(--ink-2)' }}>الحل:</p>
               <Tex block>
                 {
                   'x = \\frac{\\begin{vmatrix} \\color{#d97706}{m} & b \\\\ \\color{#d97706}{n} & g \\end{vmatrix}}{|C|}, \\qquad y = \\frac{\\begin{vmatrix} a & \\color{#d97706}{m} \\\\ f & \\color{#d97706}{n} \\end{vmatrix}}{|C|}'
@@ -103,55 +90,19 @@ export function CramerSection() {
         </Reveal>
 
         <Reveal>
-          <div className="panel">
-            <div className="example-head">
-              <h3>
-                متى تفشل القاعدة؟
-                <span className="tag extra">مثال إضافي (ليس من الكتاب)</span>
-              </h3>
-            </div>
-            <div className="grid-2">
-              <Tex block>{sysTex(singular)}</Tex>
-              <div className="note warn">
-                <AlertTriangle size={18} aria-hidden="true" />
-                <p>
-                  هنا <Tex>{`|C| = ${sing.detC.toTex()}`}</Tex>، فلا يمكن القسمة على <bdi>|C|</bdi> ولا يكون للنظام حل وحيد. المعادلة الثانية هي ضعف الأولى،
-                  لذلك للنظام عدد لانهائي من الحلول. <strong>إرشاد للدراسة (ص 86):</strong> عندما تكون قيمة محدِّدة مصفوفة المعاملات صفرًا، فإنه لا يكون للنظام حل وحيد.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal>
           <h3 className="check-title">
             <CheckSquare size={22} aria-hidden="true" />
-            تحقق من فهمك
+            جرّب بنفسك
           </h3>
-          <div className="check-grid">
-            <Challenge data={c4a} compact />
-            <Challenge data={c4b} compact />
-          </div>
+          <Challenge data={c4a} />
         </Reveal>
 
         <Reveal>
-          <Concept title="استعمال قاعدة كرامر لحل نظام من ثلاث معادلات">
+          <Concept title="نفس الفكرة مع 3 معادلات">
             <p style={{ color: 'var(--ink-2)' }}>
-              إذا كانت <Tex>{'C'}</Tex> مصفوفة المعاملات للنظام:
+              ضع عمود الثوابت مكان عمود المتغير الذي تريده، احسب المحدِّدة، ثم اقسم على <Tex>{'|C|'}</Tex>:
             </p>
-            <div className="tex-row">
-              <Tex block>{'\\begin{aligned} ax + by + cz &= m \\\\ fx + gy + hz &= n \\\\ jx + ky + \\ell z &= p \\end{aligned}'}</Tex>
-              <Tex block>{'C = \\begin{bmatrix} a & b & c \\\\ f & g & h \\\\ j & k & \\ell \\end{bmatrix}'}</Tex>
-            </div>
-            <p style={{ color: 'var(--ink-2)' }}>فإن حل هذا النظام هو:</p>
-            <div className="tex-row">
-              <Tex block>{'x = \\frac{\\begin{vmatrix} \\color{#d97706}{m} & b & c \\\\ \\color{#d97706}{n} & g & h \\\\ \\color{#d97706}{p} & k & \\ell \\end{vmatrix}}{|C|}'}</Tex>
-              <Tex block>{'y = \\frac{\\begin{vmatrix} a & \\color{#d97706}{m} & c \\\\ f & \\color{#d97706}{n} & h \\\\ j & \\color{#d97706}{p} & \\ell \\end{vmatrix}}{|C|}'}</Tex>
-              <Tex block>{'z = \\frac{\\begin{vmatrix} a & b & \\color{#d97706}{m} \\\\ f & g & \\color{#d97706}{n} \\\\ j & k & \\color{#d97706}{p} \\end{vmatrix}}{|C|}'}</Tex>
-            </div>
-            <p style={{ color: 'var(--ink-2)' }}>
-              وذلك إذا كانت <Tex>{'|C| \\neq 0'}</Tex>.
-            </p>
+            <Tex block>{'x = \\frac{|C_x|}{|C|},\\quad y = \\frac{|C_y|}{|C|},\\quad z = \\frac{|C_z|}{|C|}'}</Tex>
           </Concept>
         </Reveal>
 
@@ -180,17 +131,6 @@ export function CramerSection() {
                 <strong>التحقق من الحل:</strong> للتحقق من الحل، عوِّض القيم في المعادلات الأصلية.
               </p>
             </div>
-          </div>
-        </Reveal>
-
-        <Reveal>
-          <h3 className="check-title">
-            <CheckSquare size={22} aria-hidden="true" />
-            تحقق من فهمك
-          </h3>
-          <div className="check-grid">
-            <Challenge data={c5a} compact />
-            <Challenge data={c5b} compact />
           </div>
         </Reveal>
       </div>

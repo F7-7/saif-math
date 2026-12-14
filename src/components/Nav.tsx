@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { Compass, X } from 'lucide-react';
+import { Compass, Footprints, X } from 'lucide-react';
+import { CALC_URL } from '../tutor/local';
 import { useEffect, useRef, useState } from 'react';
 
 export const SECTIONS = [
@@ -9,11 +10,11 @@ export const SECTIONS = [
   { id: 'area', label: 'مساحة المثلث' },
   { id: 'cramer', label: 'قاعدة كرامر' },
   { id: 'practice', label: 'التحديات' },
-  { id: 'lab', label: 'جرّب بنفسك' },
+  { id: 'solve', label: 'حلّ سؤالك' },
   { id: 'summary', label: 'الملخص' },
 ] as const;
 
-const DARK = new Set(['welcome', 'lab']);
+const DARK = new Set(['welcome', 'solve']);
 
 /** Tracks which section is under the reading line (40% from the top). */
 function useActiveSection() {
@@ -54,6 +55,16 @@ function Ring({ progress }: { progress: number }) {
         {Math.round(progress * 100)}
       </text>
     </svg>
+  );
+}
+
+/** Always on screen: the way to the solver page. */
+export function SolveFab() {
+  return (
+    <a className="solve-fab" href={CALC_URL}>
+      <Footprints size={18} aria-hidden="true" />
+      حلّ سؤالك
+    </a>
   );
 }
 

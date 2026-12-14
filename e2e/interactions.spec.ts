@@ -51,51 +51,13 @@ test('worked example reveals step by step (Example 1a = 77)', async ({ page }) =
   await expect(sec.locator('ol.steps').first()).toContainText('77');
 });
 
-test('math lab: book examples, singular system, invalid input', async ({ page }) => {
-  const lab = page.locator('#lab');
-  await lab.scrollIntoViewIfNeeded();
-  const solve = lab.getByRole('button', { name: 'حل المسألة' });
-  const output = lab.locator('.lab-output');
-
-  await solve.click();
-  await expect(output).toContainText('77');
-
-  await lab.getByRole('tab', { name: 'محدِّدة 3×3' }).click();
-  await solve.click();
-  await expect(output).toContainText('−93'.replace('−', '-'));
-
-  await lab.getByRole('tab', { name: 'مساحة مثلث' }).click();
-  await solve.click();
-  await expect(output).toContainText('28');
-
-  await lab.getByRole('tab', { name: 'كرامر: متغيران' }).click();
-  await solve.click();
-  await expect(output).toContainText('-3');
-  await expect(output).toContainText('-5');
-
-  await lab.getByRole('tab', { name: 'كرامر: 3 متغيرات' }).click();
-  await solve.click();
-  await expect(output.getByText('الحل').first()).toBeVisible();
-
-  // singular system: x + 2y = 3, 2x + 4y = 6 → no unique solution, no fake numbers
-  await lab.getByRole('tab', { name: 'كرامر: متغيران' }).click();
-  const vals = ['1', '2', '3', '2', '4', '6'];
-  const inputs = lab.locator('.sys-input input');
-  for (let i = 0; i < vals.length; i++) await inputs.nth(i).fill(vals[i]);
-  await solve.click();
-  await expect(output).toContainText('لا يوجد حل وحيد');
-
-  // invalid input is rejected with a message instead of a wrong answer
-  await inputs.nth(0).fill('abc');
-  await solve.click();
-  await expect(lab.getByRole('alert')).toBeVisible();
-
-  // fractions and decimals are exact
-  await lab.getByRole('tab', { name: 'محدِّدة 2×2' }).click();
-  const cells = lab.locator('.matrix-input input');
-  for (const [i, v] of ['1/2', '0.25', '-3', '4'].entries()) await cells.nth(i).fill(v);
-  await solve.click();
-  await expect(output).toContainText('11'); // ½·4 − (−3)(0.25) = 2 + 0.75 = 11/4
+test('lesson is short: one question per section, five in practice, and a way to the solver', async ({ page }) => {
+  for (const id of ['det2', 'det3', 'area', 'cramer']) await expect(page.locator(`#${id} .challenge`)).toHaveCount(1);
+  await expect(page.locator('#practice .challenge')).toHaveCount(5);
+  // the solver link is on screen from the first moment, and in the solve section
+  await expect(page.locator('.solve-fab')).toBeInViewport();
+  await expect(page.locator('.solve-fab')).toHaveAttribute('href', /calc\.html$/);
+  await expect(page.locator('#solve').getByRole('link', { name: /افتح صفحة الحل/ })).toHaveAttribute('href', /calc\.html$/);
 });
 
 test('practice: wrong answer, hint, then correct answer', async ({ page }) => {
@@ -123,11 +85,11 @@ test('AI tutor opens, answers from the exact engine, and closes with Escape', as
   await expect(dlg.locator('.msg.bot').last()).toContainText('مثال مشابه');
   await dlg.getByRole('button', { name: 'تلميح' }).click();
   await expect(dlg.locator('.msg.bot').last()).toContainText('تلميح 1');
-  // always replies — even off-topic — and points to the quick calculator
+  // always replies — even off-topic — and points to the solver page
   await dlg.getByRole('textbox').fill('كيف حالك اليوم؟');
   await dlg.getByRole('button', { name: 'إرسال' }).click();
   await expect(dlg.locator('.msg.bot').last()).toContainText('خلاصة الدرس');
-  await expect(dlg.locator('.msg.bot').last().getByRole('link', { name: 'الحاسبة السريعة' })).toHaveAttribute('href', /calc\.html$/);
+  await expect(dlg.locator('.msg.bot').last().getByRole('link', { name: 'صفحة الحل' })).toHaveAttribute('href', /calc\.html$/);
   await page.keyboard.press('Escape');
   await expect(dlg).toBeHidden();
 });
