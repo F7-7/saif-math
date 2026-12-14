@@ -77,7 +77,7 @@ BASE_URL=https://<your-site>.netlify.app npx playwright test
 
 ## النشر
 
-- **الحالي — GitHub Pages:** `https://f7-7.github.io/determinant-ai/`. الملف [`.github/workflows/pages.yml`](.github/workflows/pages.yml) يشغّل lint واختبارات الوحدة ثم يبني ويَنشر عند كل push إلى `main`. GitHub Pages استضافة ثابتة بلا دوال خادم، لذلك يُبنى الموقع بالمتغير `VITE_TUTOR_API=off` فيعمل أ. سلطان في الوضع المحلي فقط. سياسة CSP مضمّنة في الصفحة كوسم `<meta>`.
+- **الحالي — GitHub Pages:** `https://f7-7.github.io/saif-math/`. الملف [`.github/workflows/pages.yml`](.github/workflows/pages.yml) يشغّل lint واختبارات الوحدة ثم يبني ويَنشر عند كل push إلى `main`. GitHub Pages استضافة ثابتة بلا دوال خادم، لذلك يُبنى الموقع بالمتغير `VITE_TUTOR_API=off` فيعمل أ. سلطان في الوضع المحلي فقط. سياسة CSP مضمّنة في الصفحة كوسم `<meta>`.
 - **Netlify (اختياري):** اربط المستودع بمشروع Netlify، فيُقرأ `netlify.toml` تلقائيًا (البناء، رؤوس الأمان، الدالة `/api/tutor`). أضف `ANTHROPIC_API_KEY` في متغيرات البيئة لتفعيل وضع الذكاء الاصطناعي.
 
 ## الاختبارات — ما الذي اختُبر فعلًا؟

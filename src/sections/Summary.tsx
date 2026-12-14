@@ -112,7 +112,6 @@ export function Footer() {
           </p>
         </div>
         <div className="stack">
-          <p>جميع الحسابات في الموقع تتم بمحرّك رياضي دقيق يعمل على الكسور مباشرة، وليس بالذكاء الاصطناعي.</p>
           <p>
             <a href={CALC_URL} style={{ color: '#93c5fd' }}>
               حلّ سؤالك

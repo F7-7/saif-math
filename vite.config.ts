@@ -23,7 +23,7 @@ function cspMeta(): Plugin {
 }
 
 export default defineConfig({
-  // GitHub Pages serves the site from /determinant-ai/; Netlify and local builds use /.
+  // GitHub Pages serves the site from /saif-math/; Netlify and local builds use /.
   base: process.env.BASE_PATH ?? '/',
   plugins: [react(), cspMeta()],
   build: {

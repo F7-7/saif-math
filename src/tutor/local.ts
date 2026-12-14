@@ -373,6 +373,16 @@ export function isEngineIntent(input: string, state: LocalState): boolean {
 export function localReply(input: string, state: LocalState): LocalReply {
   const t = normalize(input);
 
+  // 0. Thanks and greetings get a short, polite reply
+  if (t.length < 40 && !/\d/.test(t)) {
+    if (has(t, ['شكرا', 'مشكور', 'يعطيك العافيه', 'تسلم', 'جزاك الله', 'thanks', 'thank you'])) {
+      return { text: 'العفو، هذا واجبي. إذا احتجت أي شرح ثاني في الدرس فأنا موجود.', state, exact: false };
+    }
+    if (/^(السلام عليكم|مرحبا|اهلا|هلا|هاي|hi|hello)/.test(t)) {
+      return { text: 'أهلًا بك! اسألني عن أي جزء في درس المحدِّدات وقاعدة كرامر، وأشرحه لك خطوة خطوة.', state, exact: false };
+    }
+  }
+
   // 1. Matrix or system typed directly
   const grid = parseGrid(input);
   if (grid) return { text: solveGrid(grid), state, exact: true };
@@ -435,7 +445,7 @@ export function localReply(input: string, state: LocalState): LocalReply {
   return { text: OVERVIEW, state, exact: false };
 }
 
-export const WELCOME = `مرحبًا، أنا **أ. سلطان**، وسأساعدك في درس المحدِّدات وقاعدة كرامر. اسألني عن أي خطوة، أو اختر من الاقتراحات بالأسفل.`;
+export const WELCOME = `مرحبًا بك، معك **الأستاذ سلطان**، المساعد الذكي الخاص بسيف.\n\nكيف يمكنني مساعدتك؟`;
 
 export const CHIPS: { label: string; prompt: string }[] = [
   { label: 'اشرح محدِّدة 2×2', prompt: 'اشرح لي محددة الدرجة الثانية' },

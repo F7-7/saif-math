@@ -86,10 +86,14 @@ test('practice: wrong answer, hint, then correct answer', async ({ page }) => {
 });
 
 test('AI tutor opens, answers from the exact engine, and closes with Escape', async ({ page }) => {
+  // block the online model so this test checks the built-in answers on any build
+  await page.route('https://generativelanguage.googleapis.com/**', (r) => r.abort());
   await page.getByRole('button', { name: /اسأل أ\. سلطان/ }).click();
   const dlg = page.getByRole('dialog', { name: /أ\. سلطان/ });
   await expect(dlg).toBeVisible();
-  await expect(dlg.locator('.mode')).toContainText(/وضع الشرح المحلي|متصل بالذكاء الاصطناعي/); // honest about which mode is on
+  await expect(dlg.locator('.mode')).toContainText('المساعد الذكي الخاص بسيف');
+  await expect(dlg.locator('.msg.bot').first()).toContainText('معك الأستاذ سلطان');
+  await expect(dlg).not.toContainText('ذكاء اصطناعي'); // no notes about how answers are made
   await dlg.getByRole('textbox').fill('5 -4; 8 9');
   await dlg.getByRole('button', { name: 'إرسال' }).click();
   await expect(dlg.locator('.msg.bot').last()).toContainText('77');

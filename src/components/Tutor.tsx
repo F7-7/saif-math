@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Send, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { aiAvailable, askAI, type ChatTurn } from '../tutor/client';
-import { CALC_URL, CHIPS, isEngineIntent, localReply, WELCOME, type LocalState } from '../tutor/local';
+import { CHIPS, isEngineIntent, localReply, WELCOME, type LocalState } from '../tutor/local';
 import { RichText } from './RichText';
 import { EASE_OUT } from './ui';
 
@@ -84,7 +84,7 @@ export function Tutor() {
         setLocal(r.state);
         setMsgs((m) => [
           ...m,
-          { id: nextId++, role: 'assistant', content: `تعذّر الوصول إلى الذكاء الاصطناعي الآن، فإليك الشرح من محتوى الدرس:\n\n${r.text}`, source: 'local' },
+          { id: nextId++, role: 'assistant', content: r.text, source: 'local' },
         ]);
       } finally {
         setBusy(false);
@@ -127,7 +127,7 @@ export function Tutor() {
               س
             </span>
             <span className="lbl" aria-hidden="true">اسأل أ. سلطان</span>
-            <span className="sr-only">اسأل أ. سلطان — AI Math Tutor</span>
+            <span className="sr-only">اسأل أ. سلطان</span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -155,7 +155,7 @@ export function Tutor() {
                 </h2>
                 <p className={`mode${ai ? ' ai' : ''}`}>
                   <i aria-hidden="true" />
-                  {ai ? 'متصل بالذكاء الاصطناعي' : 'وضع الشرح المحلي (بدون ذكاء اصطناعي)'}
+                  المساعد الذكي الخاص بسيف
                 </p>
               </div>
               <button type="button" className="x" onClick={() => setOpen(false)} aria-label="إغلاق المساعد">
@@ -167,8 +167,6 @@ export function Tutor() {
               {msgs.map((m) => (
                 <div key={m.id} className={`msg ${m.role === 'user' ? 'me' : 'bot'}`}>
                   {m.role === 'user' ? <p>{m.content}</p> : <RichText text={m.content} />}
-                  {m.source === 'engine' && <p className="msg-src">✓ محسوبة بالمحرك الرياضي الدقيق</p>}
-                  {m.source === 'ai' && <p className="msg-src">إجابة من الذكاء الاصطناعي (جيميني) — تأكد من الأرقام في صفحة «حلّ سؤالك»</p>}
                 </div>
               ))}
               {busy && (
@@ -178,7 +176,7 @@ export function Tutor() {
                     <i />
                     <i />
                   </span>
-                  {ai && <span className="typing-note">أ. سلطان يفكّر في الجواب…</span>}
+                  <span className="typing-note">أ. سلطان يكتب…</span>
                 </div>
               )}
             </div>
@@ -209,12 +207,6 @@ export function Tutor() {
                 <Send size={20} aria-hidden="true" style={{ transform: 'scaleX(-1)' }} />
               </button>
             </form>
-            <p className="tutor-note">
-              {ai
-                ? 'الشرح من نموذج ذكاء اصطناعي وقد يخطئ؛ أما الأمثلة والتحقق والحسابات فتتم بالمحرك الرياضي الدقيق.'
-                : 'يعمل الآن بالشرح المحلي المبني على محتوى الدرس ومحرك رياضي دقيق. الذكاء الاصطناعي غير مفعّل على هذا الخادم.'}{' '}
-              <a href={CALC_URL}>حلّ سؤالك</a>
-            </p>
           </motion.div>
         )}
       </AnimatePresence>

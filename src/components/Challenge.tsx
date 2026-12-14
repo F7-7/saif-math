@@ -156,7 +156,7 @@ export function Challenge({
       <div className="challenge-head">
         {data.level && <span className={`tag ${data.level}`}>{LEVEL_LABEL[data.level]}</span>}
         {data.source && <span className="tag book">{data.source}</span>}
-        {data.extra && <span className="tag extra">سؤال إثرائي (ليس من الكتاب)</span>}
+        {data.extra && <span className="tag extra">إثرائي</span>}
       </div>
       <div className="challenge-q">{isolateCoords(data.prompt)}</div>
       {data.tex && <Tex block>{data.tex}</Tex>}

@@ -263,7 +263,6 @@ export function Solver() {
                       </button>
                     ) : (
                       <div className="sv-steps">
-                        <p className="walk-tip">اضغط «الخطوة التالية» لتظهر الخطوة بعدها.</p>
                         <StepByStep steps={state.data.steps} checks={state.data.checks} initial={1} />
                       </div>
                     )}

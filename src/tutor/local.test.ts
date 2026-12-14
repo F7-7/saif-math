@@ -109,4 +109,10 @@ describe('local tutor — always replies', () => {
     expect(localReply('أريد الحاسبة السريعة', {}).text).toContain('calc.html');
     expect(localReply('أريد صفحة الحل', {}).text).toContain('calc.html');
   });
+
+  it('answers thanks and greetings politely', () => {
+    expect(localReply('شكرا لك', {}).text).toContain('العفو');
+    expect(localReply('مشكور يا أستاذ', {}).text).toContain('العفو');
+    expect(localReply('السلام عليكم', {}).text).toContain('أهلًا');
+  });
 });
