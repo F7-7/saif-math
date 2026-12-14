@@ -1,4 +1,4 @@
-import { AlertTriangle, BookOpen, FlaskConical, Trophy } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BookOpen, FlaskConical, ListChecks } from 'lucide-react';
 import { RichText } from '../components/RichText';
 import { Tex } from '../components/Tex';
 import { Reveal, SectionHead } from '../components/ui';
@@ -51,7 +51,7 @@ export function Summary() {
     <section className="section" id="summary" aria-labelledby="summary-title">
       <div className="wrap stack-lg">
         <SectionHead
-          index="08"
+          index="07"
           title={<span id="summary-title">الملخص السريع</span>}
           en="Cheat sheet"
           lead="كل قوانين الدرس في مكان واحد، مع الأخطاء التي يقع فيها كثير من الطلاب. راجعها قبل الاختبار."
@@ -84,16 +84,16 @@ export function Summary() {
           </Reveal>
           <Reveal className="panel" delay={0.08}>
             <h3 className="panel-title">
-              <Trophy size={20} aria-hidden="true" /> ماذا بعد؟
+              <ArrowLeft size={20} aria-hidden="true" /> ماذا بعد؟
             </h3>
             <ul className="list">
               <li>حلّ بقية تمارين الكتاب (ص 88–89) ثم تحقّق من إجاباتك في المختبر.</li>
               <li>جرّب مصفوفة محدِّدتها صفر في المختبر، ولاحظ لماذا لا تعمل قاعدة كرامر.</li>
-              <li>اسأل المعلم الذكي عن أي خطوة لم تتضح لك.</li>
+              <li>اسأل أ. سلطان، المساعد الذكي، عن أي خطوة لم تتضح لك.</li>
             </ul>
             <div className="btn-row" style={{ marginTop: '1rem' }}>
               <a className="btn btn-primary" href="#practice">
-                <Trophy size={18} aria-hidden="true" /> التحديات
+                <ListChecks size={18} aria-hidden="true" /> التحديات
               </a>
               <a className="btn btn-soft" href="#lab">
                 <FlaskConical size={18} aria-hidden="true" /> المختبر
@@ -123,13 +123,13 @@ export function Footer() {
           </p>
           <p>
             <BookOpen size={16} aria-hidden="true" style={{ verticalAlign: '-3px' }} /> المحتوى والأمثلة مأخوذة من كتاب الرياضيات، الدرس{' '}
-            <bdi>{LESSON.number}</bdi>، الصفحات <bdi>{LESSON.pages}</bdi>. الأسئلة الموسومة «إثرائي» إضافية وليست من الكتاب.
+            <bdi dir="ltr">{LESSON.number}</bdi>، الصفحات <bdi dir="ltr">{LESSON.pages}</bdi>. الأسئلة الموسومة «إثرائي» إضافية وليست من الكتاب.
           </p>
         </div>
         <div className="stack">
           <p>جميع الحسابات في الموقع تتم بمحرّك رياضي دقيق يعمل على الكسور مباشرة، وليس بالذكاء الاصطناعي.</p>
           <p>
-            <a href="#hero" style={{ color: '#93c5fd' }}>
+            <a href="#det2" style={{ color: '#93c5fd' }}>
               العودة إلى البداية ↑
             </a>
           </p>

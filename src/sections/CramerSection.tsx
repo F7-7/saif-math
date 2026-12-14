@@ -25,7 +25,7 @@ export function CramerSection() {
     <section className="section" id="cramer" aria-labelledby="cramer-title">
       <div className="wrap stack-lg">
         <SectionHead
-          index="05"
+          index="04"
           pages="86–88"
           title={<span id="cramer-title">قاعدة كرامر</span>}
           en="Cramer's Rule"

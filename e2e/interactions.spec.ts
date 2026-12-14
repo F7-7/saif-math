@@ -1,20 +1,36 @@
 import { expect, test } from '@playwright/test';
+import { openLesson } from './helpers';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
+  await openLesson(page);
 });
 
-test('hero shows lesson, student and both titles', async ({ page }) => {
-  const hero = page.locator('#hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toContainText('المحدِّدات وقاعدة كرامر');
-  await expect(hero).toContainText("Determinants & Cramer's Rule");
-  await expect(hero).toContainText('سيف وليد عيسى عواد');
-  await expect(hero).toContainText('الرياضيات');
-  await expect(hero).toContainText('الصف الثاني الثانوي');
-  await page.getByRole('link', { name: 'ابدأ التعلم' }).click();
-  await expect(page).toHaveURL(/#intro$/);
-  await expect(page.locator('#intro')).toBeInViewport();
+test('welcome screen greets, names the student, and «ابدأ» opens the lesson', async ({ page }) => {
+  await page.goto('./');
+  const welcome = page.locator('.welcome');
+  await expect(welcome.getByRole('heading', { level: 1 })).toContainText('معكم زميلكم');
+  await expect(welcome.getByRole('heading', { level: 1 })).toContainText('سيف وليد عيسى عواد');
+  await expect(welcome).toContainText('مرحبًا بكم');
+  await expect(welcome).toContainText('المحدِّدات وقاعدة كرامر');
+  await expect(welcome).toContainText("Determinants & Cramer's Rule");
+  await expect(welcome).toContainText('الرياضيات');
+  await expect(welcome).toContainText('الصف الثاني الثانوي');
+  await expect(page.locator('.tutor-fab')).toHaveCount(0); // nothing else competes with the greeting
+  // the lesson behind the greeting can't be reached by Tab or a screen reader until «ابدأ»
+  expect(await page.evaluate(() => !!document.getElementById('main')?.closest('[inert]'))).toBe(true);
+  const start = page.getByRole('button', { name: 'ابدأ', exact: true });
+  await expect(start).toBeFocused(); // keyboard users can press Enter straight away
+  await page.keyboard.press('Enter');
+  await expect(welcome).toHaveCount(0);
+  await expect(page.locator('#main')).toBeFocused();
+  await expect(page.locator('#det2 h2').first()).toBeInViewport();
+  await expect(page.locator('.tutor-fab')).toBeVisible();
+});
+
+test('a shared section link skips the welcome screen', async ({ page }) => {
+  await page.goto('./#cramer');
+  await expect(page.locator('.welcome')).toHaveCount(0);
+  await expect(page.locator('#cramer')).toBeInViewport();
 });
 
 test('every in-page link points at an existing section', async ({ page }) => {
@@ -100,8 +116,8 @@ test('practice: wrong answer, hint, then correct answer', async ({ page }) => {
 });
 
 test('AI tutor opens, answers from the exact engine, and closes with Escape', async ({ page }) => {
-  await page.getByRole('button', { name: /اسأل المعلم الذكي/ }).click();
-  const dlg = page.getByRole('dialog', { name: /اسأل المعلم الذكي/ });
+  await page.getByRole('button', { name: /اسأل أ\. سلطان/ }).click();
+  const dlg = page.getByRole('dialog', { name: /أ\. سلطان/ });
   await expect(dlg).toBeVisible();
   await expect(dlg).toContainText('وضع الشرح المحلي'); // no API key configured → honest local mode
   await dlg.getByRole('textbox').fill('5 -4; 8 9');
@@ -137,7 +153,7 @@ test('desktop rail highlights the section in view', async ({ page, isMobile }) =
 test('reduced motion: content is still fully visible', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
-  await page.goto('/');
+  await openLesson(page);
   await page.locator('#summary .formula-card').first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(1200);
   const op = await page.locator('#summary .formula-card').first().evaluate((el) => Number(getComputedStyle(el).opacity));

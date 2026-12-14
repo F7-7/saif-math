@@ -31,3 +31,6 @@ dist-ssr
 test-results
 playwright-report
 screenshots
+
+# Presentation rehearsal material (kept out of the public repo)
+presentation

@@ -75,7 +75,7 @@ export const KEY_CONCEPT_TRIANGLE: [string, string][] = [
   ['-2', '-2'],
 ];
 
-/** p.85 — Example 3 (tiger territory, km) */
+/** p.85 — Example 3 (triangle area, coordinates in km) */
 export const EXAMPLE_3: [string, string][] = [
   ['0', '0'],
   ['4', '12'],

@@ -20,7 +20,7 @@ export function Det2Section() {
     <section className="section alt" id="det2" aria-labelledby="det2-title">
       <div className="wrap stack-lg">
         <SectionHead
-          index="02"
+          index="01"
           pages="83"
           title={<span id="det2-title">محدِّدة الدرجة الثانية</span>}
           en="Second-order determinant"

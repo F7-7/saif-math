@@ -1,4 +1,12 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+
+/** Opens the site and presses «ابدأ» on the welcome screen, the way a visitor enters the lesson. */
+export async function openLesson(page: Page) {
+  await page.goto('./');
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('button', { name: 'ابدأ', exact: true }).click();
+  await expect(page.locator('.welcome')).toHaveCount(0);
+}
 
 /** Scrolls through the whole page so every scroll-reveal has fired, then returns to the top. */
 export async function revealAll(page: Page) {

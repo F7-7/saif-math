@@ -1,4 +1,4 @@
-import { CheckSquare, Info, PawPrint } from 'lucide-react';
+import { CheckSquare, Info } from 'lucide-react';
 import { Challenge } from '../components/Challenge';
 import { StepByStep } from '../components/StepByStep';
 import { Tex } from '../components/Tex';
@@ -27,7 +27,7 @@ export function TriangleSection() {
     <section className="section alt" id="area" aria-labelledby="area-title">
       <div className="wrap stack-lg">
         <SectionHead
-          index="04"
+          index="03"
           pages="85–86"
           title={<span id="area-title">مساحة المثلث بالمحدِّدات</span>}
           en="Area of a triangle"
@@ -70,13 +70,6 @@ export function TriangleSection() {
                 <strong>مساحة المثلث:</strong> لا تختلف قيمة مساحة المثلث باختلاف ترتيب الرؤوس في المحدِّدة، أو بتبديل الصفوف فيها.
               </p>
             </div>
-            <div className="note life">
-              <PawPrint size={18} aria-hidden="true" />
-              <p>
-                <strong>الربط مع الحياة:</strong> يعيش النمر في أقاليم قد تصل مساحتها إلى <bdi>100 km²</bdi>، ويحرس النمر إقليمه الذي يعيش فيه ويعرفه
-                بتتبع أثره وأماكن روثه.
-              </p>
-            </div>
           </div>
         </Reveal>
 
@@ -92,19 +85,18 @@ export function TriangleSection() {
           <div className="panel">
             <div className="example-head">
               <h3>
-                <span className="tag book">مثال 3 من واقع الحياة — ص 85</span>
+                <span className="tag book">مثال 3 — ص 85</span>
                 حساب مساحة المثلث باستعمال المحدِّدات
               </h3>
             </div>
             <p className="example-prompt">
-              <strong>عالم الحيوان:</strong> عُد إلى فقرة «لماذا؟» بداية الدرس. إذا كانت إحداثيات رؤوس الإقليم الذي يعيش فيه النمر هي{' '}
-              <Tex>{'(0, 0),\\ (4, 12),\\ (-2, 8)'}</Tex> بالكيلومترات، فاستعمل المحدِّدات لإيجاد مساحة الإقليم.
+              أوجد مساحة المثلث الذي رؤوسه <Tex>{'(0, 0),\\ (4, 12),\\ (-2, 8)'}</Tex>، علمًا بأن الإحداثيات بالكيلومترات.
             </p>
             <StepByStep
               steps={ex3.steps}
               result={
                 <span className="result-pill">
-                  مساحة الإقليم الذي يعيش فيه النمر = <bdi>{ex3.area.toString()} km²</bdi>
+                  المساحة = <bdi>{ex3.area.toString()} km²</bdi>
                 </span>
               }
             />

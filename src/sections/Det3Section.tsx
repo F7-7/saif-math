@@ -23,7 +23,7 @@ export function Det3Section() {
     <section className="section" id="det3" aria-labelledby="det3-title">
       <div className="wrap stack-lg">
         <SectionHead
-          index="03"
+          index="02"
           pages="84–85"
           title={<span id="det3-title">محدِّدة الدرجة الثالثة</span>}
           en="Third-order determinant · Diagonal rule"

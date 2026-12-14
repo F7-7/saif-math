@@ -237,7 +237,7 @@ export function Challenge({
             >
               <CheckCircle2 size={20} aria-hidden="true" />
               <div>
-                <strong>إجابة صحيحة، أحسنت!</strong>{' '}
+                <strong>إجابة صحيحة.</strong>{' '}
                 {data.kind === 'mcq' ? data.explain : data.explain ?? ''}
               </div>
             </motion.div>

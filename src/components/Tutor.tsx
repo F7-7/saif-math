@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Bot, Send, Sparkles, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { aiAvailable, askAI, type ChatTurn } from '../tutor/client';
 import { CHIPS, isEngineIntent, localReply, WELCOME, type LocalState } from '../tutor/local';
@@ -124,10 +124,10 @@ export function Tutor() {
             transition={{ duration: 0.18, ease: EASE_OUT }}
           >
             <span className="av" aria-hidden="true">
-              <Sparkles size={20} />
+              س
             </span>
-            <span className="lbl">اسأل المعلم الذكي</span>
-            <span className="sr-only">اسأل المعلم الذكي — AI Math Tutor</span>
+            <span className="lbl" aria-hidden="true">اسأل أ. سلطان</span>
+            <span className="sr-only">اسأل أ. سلطان، المساعد الذكي — AI Math Tutor</span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -147,18 +147,18 @@ export function Tutor() {
           >
             <div className="tutor-head">
               <span className="av" aria-hidden="true">
-                <Bot size={22} />
+                س
               </span>
               <div>
                 <h2 id="tutor-title">
-                  اسأل المعلم الذكي <span className="en" lang="en" style={{ fontSize: '0.75rem', opacity: 0.75 }}>AI Math Tutor</span>
+                  أ. سلطان <span className="en" style={{ fontSize: '0.8125rem', fontWeight: 500, opacity: 0.75 }}>المساعد الذكي</span>
                 </h2>
                 <p className={`mode${ai ? ' ai' : ''}`}>
                   <i aria-hidden="true" />
                   {ai ? 'متصل بالذكاء الاصطناعي' : 'وضع الشرح المحلي (بدون ذكاء اصطناعي)'}
                 </p>
               </div>
-              <button type="button" className="x" onClick={() => setOpen(false)} aria-label="إغلاق المعلم">
+              <button type="button" className="x" onClick={() => setOpen(false)} aria-label="إغلاق المساعد">
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
@@ -172,7 +172,7 @@ export function Tutor() {
                 </div>
               ))}
               {busy && (
-                <div className="msg bot" aria-label="المعلم يكتب">
+                <div className="msg bot" aria-label="أ. سلطان يكتب">
                   <span className="typing" aria-hidden="true">
                     <i />
                     <i />

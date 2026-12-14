@@ -46,7 +46,9 @@ export function SectionHead({
     <Reveal className="section-head">
       <div className="eyebrow">
         <span className="idx">{index}</span>
-        {pages && <span className="page-ref">الكتاب ص {pages}</span>}
+        {pages && <span className="page-ref">
+            الكتاب ص <bdi dir="ltr">{pages}</bdi>
+          </span>}
       </div>
       <h2 className="section-title">
         {title}

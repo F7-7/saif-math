@@ -3,8 +3,6 @@ import { Compass, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export const SECTIONS = [
-  { id: 'hero', label: 'البداية' },
-  { id: 'intro', label: 'فكّر أولًا' },
   { id: 'det2', label: 'محدِّدة الدرجة الثانية' },
   { id: 'det3', label: 'محدِّدة الدرجة الثالثة' },
   { id: 'area', label: 'مساحة المثلث' },
@@ -14,11 +12,11 @@ export const SECTIONS = [
   { id: 'summary', label: 'الملخص' },
 ] as const;
 
-const DARK = new Set(['hero', 'lab']);
+const DARK = new Set(['lab']);
 
 /** Tracks which section is under the reading line (40% from the top). */
 function useActiveSection() {
-  const [active, setActive] = useState<string>('hero');
+  const [active, setActive] = useState<string>('det2');
   useEffect(() => {
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
     const io = new IntersectionObserver(

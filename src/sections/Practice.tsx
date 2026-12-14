@@ -1,4 +1,4 @@
-import { Info, Trophy } from 'lucide-react';
+import { CheckCircle2, Info, ListChecks } from 'lucide-react';
 import { useState } from 'react';
 import { Challenge, type ChallengeData, type Level } from '../components/Challenge';
 import { Reveal, SectionHead } from '../components/ui';
@@ -193,7 +193,7 @@ export function Practice() {
     <section className="section alt" id="practice" aria-labelledby="practice-title">
       <div className="wrap stack-lg">
         <SectionHead
-          index="06"
+          index="05"
           pages="88–89"
           title={<span id="practice-title">تحديات: تأكد، وتدرب وحل المسائل</span>}
           en="Challenges"
@@ -210,9 +210,9 @@ export function Practice() {
               ))}
             </div>
             <div className="scoreboard" aria-live="polite">
-              <Trophy size={22} aria-hidden="true" style={{ color: pct === 1 ? '#f59e0b' : 'var(--blue-600)' }} />
+              <ListChecks size={22} aria-hidden="true" style={{ color: 'var(--blue-600)' }} />
               <span>
-                أنجزت <span className="big">{solved.size}</span> من <bdi>{CHALLENGES.length}</bdi>
+                المحلول <span className="big">{solved.size}</span> من <bdi>{CHALLENGES.length}</bdi>
               </span>
             </div>
           </div>
@@ -221,9 +221,9 @@ export function Practice() {
           </div>
           {pct === 1 && (
             <div className="feedback ok">
-              <Trophy size={20} aria-hidden="true" />
+              <CheckCircle2 size={20} aria-hidden="true" />
               <div>
-                <strong>رائع! أنهيت كل التحديات.</strong> أصبحت جاهزًا لاختبار الدرس.
+                <strong>اكتملت جميع التحديات.</strong> راجع الملخص قبل الاختبار.
               </div>
             </div>
           )}

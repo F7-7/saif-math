@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { horizontalOffenders, revealAll, smallTargets } from './helpers';
 
+const noScrollX = (page: import('@playwright/test').Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
 const WIDTHS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920];
 
 test.describe('responsive layout', () => {
@@ -13,8 +16,16 @@ test.describe('responsive layout', () => {
       page.on('pageerror', (e) => errors.push(e.message));
 
       await page.setViewportSize({ width, height: width < 768 ? 800 : 900 });
-      await page.goto('/');
+      await page.goto('./');
       await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(2200); // let the welcome entrance finish
+      await page.screenshot({ path: `screenshots/${info.project.name}/${width}-welcome.png` });
+      const start = page.getByRole('button', { name: 'ابدأ', exact: true });
+      await expect(start).toBeInViewport();
+      expect(await noScrollX(page), 'welcome screen is wider than the viewport').toBeLessThanOrEqual(1);
+      await start.click();
+      await expect(page.locator('.welcome')).toHaveCount(0);
+      await page.waitForTimeout(700);
       await page.screenshot({ path: `screenshots/${info.project.name}/${width}-top.png` });
       await revealAll(page);
 
@@ -44,8 +55,14 @@ test('mobile device — layout, touch targets and screenshot', async ({ page, is
   const errors: string[] = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(2200);
+  await page.screenshot({ path: `screenshots/${info.project.name}/device-welcome.png` });
+  expect(await smallTargets(page, 44), 'welcome start button under 44px').toEqual([]);
+  await page.getByRole('button', { name: 'ابدأ', exact: true }).tap();
+  await expect(page.locator('.welcome')).toHaveCount(0);
+  await page.waitForTimeout(700);
   await page.screenshot({ path: `screenshots/${info.project.name}/device-top.png` });
   await revealAll(page);
   expect(await horizontalOffenders(page)).toEqual([]);

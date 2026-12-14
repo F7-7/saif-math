@@ -71,7 +71,7 @@ describe('Book examples (reference results)', () => {
     expect(r.minors.map(String)).toEqual(['-12', '-3', '-7']);
     expect(r.value.toString()).toBe('-93');
   });
-  it('Example 3: tiger territory = 28 km² (32 - (-24))/2', () => {
+  it('Example 3: triangle area = 28 km² (32 - (-24))/2', () => {
     const r = triangleArea(...(pts(EXAMPLE_3) as [[Rational, Rational], [Rational, Rational], [Rational, Rational]]));
     expect(r.det.toString()).toBe('56');
     expect(r.area.toString()).toBe('28');

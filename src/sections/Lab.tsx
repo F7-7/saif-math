@@ -176,7 +176,7 @@ export function Lab() {
     <section className="section lab" id="lab" aria-labelledby="lab-title">
       <div className="wrap stack-lg">
         <SectionHead
-          index="07"
+          index="06"
           title={<span id="lab-title">جرّب بنفسك</span>}
           en="Interactive Math Lab"
           lead="أدخل أي أعداد واضغط «حل المسألة»: يعرض المختبر القانون والتعويض وكل خطوة مع التحقق. الحسابات تتم بكسور دقيقة، فلا أخطاء تقريب."
