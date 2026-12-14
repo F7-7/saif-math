@@ -31,7 +31,7 @@ jobs:
           BASE_PATH: /determinant-ai/
           VITE_TUTOR_API: 'gemini'
           # Gemini key restricted by Google to https://f7-7.github.io/* — kept in GitHub Secrets, not in the repo
-          VITE_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VITE_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMENI_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
