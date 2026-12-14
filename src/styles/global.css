@@ -2411,3 +2411,56 @@ svg {
 .quick-link:hover {
   color: #fff;
 }
+
+/* ---------------------------------------------------------------------
+   Scroll choreography for section heads (see SectionHead in ui.tsx)
+   --------------------------------------------------------------------- */
+.section-head {
+  position: relative;
+  isolation: isolate;
+}
+.ghost-idx {
+  position: absolute;
+  z-index: -1;
+  top: -0.45em;
+  inset-inline-end: 0;
+  font-size: clamp(5.5rem, 3.5rem + 9vw, 11.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue-600);
+  opacity: 0.07;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+.ghost-idx::after {
+  content: attr(data-idx);
+}
+.lab .ghost-idx {
+  color: #fff;
+  opacity: 0.06;
+}
+.head-rule {
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue-400);
+  transform-origin: right center; /* RTL: draws from the reading start */
+}
+.section-title .mask {
+  display: block;
+  overflow: hidden;
+  /* room for Arabic marks above/below the line so the mask never clips them */
+  padding-block: 0.18em;
+  margin-block: -0.18em;
+}
+.section-title .mask-inner {
+  display: block;
+}
+@media (max-width: 600px) {
+  .ghost-idx {
+    opacity: 0.05;
+  }
+}

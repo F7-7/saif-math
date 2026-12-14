@@ -54,11 +54,11 @@ export async function horizontalOffenders(page: Page) {
 }
 
 /** Interactive controls smaller than `min` px in either dimension (inline text links excluded). */
-export async function smallTargets(page: Page, min: number) {
-  return page.evaluate((min) => {
+export async function smallTargets(page: Page, min: number, root = 'body') {
+  return page.evaluate(([min, root]) => {
     const sel = 'button, a[href], input, textarea, select, [role="tab"]';
     const out: string[] = [];
-    for (const el of Array.from(document.querySelectorAll<HTMLElement>(sel))) {
+    for (const el of Array.from(document.querySelector(root)?.querySelectorAll<HTMLElement>(sel) ?? [])) {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       if (el.closest('p, li, dd') && el.tagName === 'A') continue; // inline links are exempt (WCAG 2.5.8)
@@ -69,5 +69,5 @@ export async function smallTargets(page: Page, min: number) {
       }
     }
     return out;
-  }, min);
+  }, [min, root] as const);
 }

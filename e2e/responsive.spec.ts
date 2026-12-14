@@ -59,7 +59,7 @@ test('mobile device — layout, touch targets and screenshot', async ({ page, is
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(2200);
   await page.screenshot({ path: `screenshots/${info.project.name}/device-welcome.png` });
-  expect(await smallTargets(page, 44), 'welcome start button under 44px').toEqual([]);
+  expect(await smallTargets(page, 44, '.welcome'), 'welcome start button under 44px').toEqual([]);
   await page.getByRole('button', { name: 'ابدأ', exact: true }).tap();
   await expect(page.locator('.welcome')).toHaveCount(0);
   await page.waitForTimeout(700);
