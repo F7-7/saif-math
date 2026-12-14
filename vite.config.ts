@@ -10,7 +10,7 @@ import { defineConfig, type Plugin } from 'vite';
  */
 const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; " +
-  "img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'";
+  "img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'self'; form-action 'self'";
 
 function cspMeta(): Plugin {
   return {

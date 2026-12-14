@@ -168,7 +168,7 @@ export function Tutor() {
                 <div key={m.id} className={`msg ${m.role === 'user' ? 'me' : 'bot'}`}>
                   {m.role === 'user' ? <p>{m.content}</p> : <RichText text={m.content} />}
                   {m.source === 'engine' && <p className="msg-src">✓ محسوبة بالمحرك الرياضي الدقيق</p>}
-                  {m.source === 'ai' && <p className="msg-src">إجابة من الذكاء الاصطناعي — راجع الحسابات في المختبر</p>}
+                  {m.source === 'ai' && <p className="msg-src">إجابة من الذكاء الاصطناعي (جيميني) — تأكد من الأرقام في صفحة «حلّ سؤالك»</p>}
                 </div>
               ))}
               {busy && (

@@ -89,7 +89,7 @@ test('AI tutor opens, answers from the exact engine, and closes with Escape', as
   await page.getByRole('button', { name: /اسأل أ\. سلطان/ }).click();
   const dlg = page.getByRole('dialog', { name: /أ\. سلطان/ });
   await expect(dlg).toBeVisible();
-  await expect(dlg).toContainText('وضع الشرح المحلي'); // no API key configured → honest local mode
+  await expect(dlg.locator('.mode')).toContainText(/وضع الشرح المحلي|متصل بالذكاء الاصطناعي/); // honest about which mode is on
   await dlg.getByRole('textbox').fill('5 -4; 8 9');
   await dlg.getByRole('button', { name: 'إرسال' }).click();
   await expect(dlg.locator('.msg.bot').last()).toContainText('77');
