@@ -111,3 +111,19 @@ test('solver: fits small screens, no console errors, accessible', async ({ page,
   }
   expect(errors).toEqual([]);
 });
+
+test('solver: Enter jumps to the next box, so numbers can be typed without tapping each one', async ({ page }) => {
+  await open(page);
+  await kind(page, 'محدِّدة الدرجة الثالثة').click();
+  const vals = ['1', '9', '11', '1', '4', '6', '1', '15', '3'];
+  await boxes(page).first().click();
+  for (const v of vals) {
+    await page.keyboard.type(v);
+    await page.keyboard.press('Enter');
+  }
+  for (const [i, v] of vals.entries()) await expect(boxes(page).nth(i)).toHaveValue(v);
+  // 1(12−90) − 9(3−6) + 11(15−4) = −78 + 27 + 121 = 70
+  await expect(answer(page)).toContainText('70');
+  await expect(boxes(page).first()).toHaveAttribute('enterkeyhint', 'next');
+  await expect(boxes(page).nth(8)).toHaveAttribute('enterkeyhint', 'done');
+});

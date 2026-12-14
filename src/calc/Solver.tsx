@@ -179,7 +179,7 @@ export function Solver() {
             <p className="hint-text">{HELP[tool]}</p>
 
             {(tool === 'det2' || tool === 'det3') && (
-              <div className="matrix-input" style={{ gridTemplateColumns: `repeat(${grid.length}, auto)` }}>
+              <div className="matrix-input" data-enter-group style={{ gridTemplateColumns: `repeat(${grid.length}, auto)` }}>
                 {grid.map((row, r) =>
                   row.map((v, c) => <Cell key={`${r}-${c}`} value={v} label={`الصف ${r + 1}، العمود ${c + 1}`} invalid={invalid(v)} onChange={(x) => setCell(r, c, x)} />),
                 )}
@@ -187,7 +187,7 @@ export function Solver() {
             )}
 
             {tool === 'tri' && (
-              <div className="pt-input">
+              <div className="pt-input" data-enter-group>
                 {grid.map((row, r) => (
                   <div className="pt-row" key={r}>
                     <span className="lbl">{['A', 'B', 'C'][r]}</span>
@@ -202,7 +202,7 @@ export function Solver() {
             )}
 
             {(tool === 'cr2' || tool === 'cr3') && (
-              <div className="sys-input">
+              <div className="sys-input" data-enter-group>
                 {grid.map((row, r) => {
                   const vars = tool === 'cr2' ? ['x', 'y'] : ['x', 'y', 'z'];
                   return (

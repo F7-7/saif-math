@@ -1,6 +1,7 @@
 import { Calculator, Grid2x2, Grid3x3, Sigma, Triangle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Tex } from '../components/Tex';
+import { enterHint, enterToNext } from '../components/enterNext';
 import { EXAMPLE_1A, EXAMPLE_2, EXAMPLE_3, EXAMPLE_4, EXAMPLE_5 } from '../content/book';
 import { cramer, det2Steps, det3Diagonal, triangleArea, type Step } from '../math/engine';
 import { Rational } from '../math/rational';
@@ -124,6 +125,8 @@ export function Cell({ value, onChange, label, invalid }: { value: string; onCha
       inputMode="text"
       autoComplete="off"
       spellCheck={false}
+      ref={enterHint}
+      onKeyDown={enterToNext}
       onChange={(e) => onChange(e.target.value)}
     />
   );

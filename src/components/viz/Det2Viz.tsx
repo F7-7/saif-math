@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { enterHint, enterToNext } from '../enterNext';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { det2 } from '../../math/engine';
@@ -149,13 +150,15 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
         </div>
         <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
           <legend className="sr-only">غيّر عناصر المصفوفة</legend>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, auto)', gap: '0.35rem', direction: 'ltr' }}>
+          <div data-enter-group style={{ display: 'grid', gridTemplateColumns: 'repeat(2, auto)', gap: '0.35rem', direction: 'ltr' }}>
             {raw.map((v, i) => (
               <input
                 key={i}
                 className="mini-input"
                 aria-label={['a', 'b', 'c', 'd'][i]}
                 value={v}
+                ref={enterHint}
+                onKeyDown={enterToNext}
                 aria-invalid={!Rational.parse(v)}
                 onChange={(e) => {
                   const next = [...raw];
