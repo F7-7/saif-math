@@ -89,7 +89,7 @@ export function Summary() {
             <ul className="list">
               <li>حلّ بقية تمارين الكتاب (ص 88–89) ثم تحقّق من إجاباتك في المختبر.</li>
               <li>جرّب مصفوفة محدِّدتها صفر في المختبر، ولاحظ لماذا لا تعمل قاعدة كرامر.</li>
-              <li>اسأل أ. سلطان، المساعد الذكي، عن أي خطوة لم تتضح لك.</li>
+              <li>اسأل أ. سلطان عن أي خطوة لم تتضح لك.</li>
             </ul>
             <div className="btn-row" style={{ marginTop: '1rem' }}>
               <a className="btn btn-primary" href="#practice">

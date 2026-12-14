@@ -127,7 +127,7 @@ export function Tutor() {
               س
             </span>
             <span className="lbl" aria-hidden="true">اسأل أ. سلطان</span>
-            <span className="sr-only">اسأل أ. سلطان، المساعد الذكي — AI Math Tutor</span>
+            <span className="sr-only">اسأل أ. سلطان — AI Math Tutor</span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -151,7 +151,7 @@ export function Tutor() {
               </span>
               <div>
                 <h2 id="tutor-title">
-                  أ. سلطان <span className="en" style={{ fontSize: '0.8125rem', fontWeight: 500, opacity: 0.75 }}>المساعد الذكي</span>
+                  اسأل أ. سلطان
                 </h2>
                 <p className={`mode${ai ? ' ai' : ''}`}>
                   <i aria-hidden="true" />
