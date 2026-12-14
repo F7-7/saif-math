@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 
 /**
@@ -25,6 +26,15 @@ export default defineConfig({
   // GitHub Pages serves the site from /determinant-ai/; Netlify and local builds use /.
   base: process.env.BASE_PATH ?? '/',
   plugins: [react(), cspMeta()],
+  build: {
+    rollupOptions: {
+      // two pages: the lesson and the one-screen quick calculator
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        calc: fileURLToPath(new URL('./calc.html', import.meta.url)),
+      },
+    },
+  },
   test: {
     include: ['src/**/*.test.ts'],
   },

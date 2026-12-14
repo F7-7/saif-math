@@ -127,6 +127,11 @@ test('AI tutor opens, answers from the exact engine, and closes with Escape', as
   await expect(dlg.locator('.msg.bot').last()).toContainText('مثال مشابه');
   await dlg.getByRole('button', { name: 'تلميح' }).click();
   await expect(dlg.locator('.msg.bot').last()).toContainText('تلميح 1');
+  // always replies — even off-topic — and points to the quick calculator
+  await dlg.getByRole('textbox').fill('كيف حالك اليوم؟');
+  await dlg.getByRole('button', { name: 'إرسال' }).click();
+  await expect(dlg.locator('.msg.bot').last()).toContainText('خلاصة الدرس');
+  await expect(dlg.locator('.msg.bot').last().getByRole('link', { name: 'الحاسبة السريعة' })).toHaveAttribute('href', /calc\.html$/);
   await page.keyboard.press('Escape');
   await expect(dlg).toBeHidden();
 });

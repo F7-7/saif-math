@@ -77,3 +77,35 @@ describe('local tutor — practice, hints and error analysis', () => {
     expect(localReply('اشرح قاعدة الأقطار', {}).text).toContain('-93');
   });
 });
+
+describe('local tutor — always replies', () => {
+  it('computes numbers written inside a sentence', () => {
+    const r = localReply('احسب محددة 5 -4 8 9', {});
+    expect(r.exact).toBe(true);
+    expect(r.text).toContain('= 77$');
+    expect(localReply('حل النظام 5 -6 15 و 3 4 -29', {}).text).toContain('$x = -3$');
+    expect(localReply('كم محددة 4 -8 3 -3 2 6 -4 5 9', {}).text).toContain('|A| = -93$');
+  });
+
+  it('reads six numbers about a triangle as its vertices (Example 3 = 28)', () => {
+    const r = localReply('مساحة مثلث رؤوسه 0 0 و 4 12 و -2 8', {});
+    expect(r.text).toContain('**المساحة:** $28$');
+  });
+
+  it('does not mistake sizes or page numbers for a matrix', () => {
+    expect(localReply('ما الفرق بين محددة 2×2 و 3×3', {}).exact).toBe(false);
+    expect(localReply('اشرح مثال 3 ص 85', {}).text).not.toContain('قرأت أرقامك');
+  });
+
+  it('never answers "I did not understand"', () => {
+    for (const q of ['كيف حالك اليوم؟', 'ما رأيك في الطقس', 'abc', '؟']) {
+      const r = localReply(q, {});
+      expect(r.text).not.toContain('لم أفهم');
+      expect(r.text).toContain('خلاصة الدرس');
+    }
+  });
+
+  it('points to the quick calculator page', () => {
+    expect(localReply('أريد الحاسبة السريعة', {}).text).toContain('calc.html');
+  });
+});

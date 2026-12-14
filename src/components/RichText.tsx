@@ -3,14 +3,27 @@ import { Tex } from './Tex';
 
 /**
  * Renders the tutor's tiny markdown subset without injecting HTML:
- * paragraphs, "- " / "1. " lists, **bold**, `code`, $inline$ and $$display$$ math.
+ * paragraphs, "- " / "1. " lists, **bold**, `code`, $inline$ and $$display$$ math,
+ * and links to pages of this site only ([text](./calc.html)); any other URL stays plain text.
  */
 function inline(text: string, keyBase: string): ReactNode[] {
-  const parts = text.split(/(\$[^$\n]+\$|\*\*[^*\n]+\*\*|`[^`\n]+`)/g);
+  const parts = text.split(/(\$[^$\n]+\$|\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\))/g);
   return parts.map((p, i) => {
     const k = `${keyBase}-${i}`;
     if (p.length > 2 && p.startsWith('$') && p.endsWith('$')) return <Tex key={k}>{p.slice(1, -1)}</Tex>;
     if (p.startsWith('**') && p.endsWith('**') && p.length > 4) return <strong key={k}>{inline(p.slice(2, -2), k)}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(p);
+    if (link) {
+      const href = link[2];
+      const sameSite = /^(\.\/|\/(?!\/)|#)/.test(href);
+      return sameSite ? (
+        <a key={k} href={href}>
+          {link[1]}
+        </a>
+      ) : (
+        <Fragment key={k}>{link[1]}</Fragment>
+      );
+    }
     if (p.startsWith('`') && p.endsWith('`') && p.length > 2)
       return (
         <code key={k} dir="ltr">

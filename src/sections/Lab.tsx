@@ -7,6 +7,7 @@ import { EASE_OUT, Reveal, SectionHead } from '../components/ui';
 import { EXAMPLE_1A, EXAMPLE_2, EXAMPLE_3, EXAMPLE_4, EXAMPLE_5 } from '../content/book';
 import { cramer, det2Steps, det3Diagonal, det3Expansion, triangleArea, type Step } from '../math/engine';
 import { Rational } from '../math/rational';
+import { CALC_URL } from '../tutor/local';
 
 type ToolKey = 'det2' | 'det3' | 'tri' | 'cr2' | 'cr3';
 
@@ -181,6 +182,10 @@ export function Lab() {
           en="Interactive Math Lab"
           lead="أدخل أي أعداد واضغط «حل المسألة»: يعرض المختبر القانون والتعويض وكل خطوة مع التحقق. الحسابات تتم بكسور دقيقة، فلا أخطاء تقريب."
         />
+        <a className="quick-link" href={CALC_URL}>
+          <Calculator size={18} aria-hidden="true" />
+          تريد الجواب فقط؟ افتح الحاسبة السريعة
+        </a>
 
         <Reveal>
           <div className="lab-shell">

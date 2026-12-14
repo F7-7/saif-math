@@ -1,4 +1,5 @@
-import { AlertTriangle, ArrowLeft, BookOpen, FlaskConical, ListChecks } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BookOpen, Calculator, FlaskConical, ListChecks } from 'lucide-react';
+import { CALC_URL } from '../tutor/local';
 import { RichText } from '../components/RichText';
 import { Tex } from '../components/Tex';
 import { Reveal, SectionHead } from '../components/ui';
@@ -98,6 +99,9 @@ export function Summary() {
               <a className="btn btn-soft" href="#lab">
                 <FlaskConical size={18} aria-hidden="true" /> المختبر
               </a>
+              <a className="btn btn-soft" href={CALC_URL}>
+                <Calculator size={18} aria-hidden="true" /> الحاسبة السريعة
+              </a>
             </div>
           </Reveal>
         </div>
@@ -129,6 +133,10 @@ export function Footer() {
         <div className="stack">
           <p>جميع الحسابات في الموقع تتم بمحرّك رياضي دقيق يعمل على الكسور مباشرة، وليس بالذكاء الاصطناعي.</p>
           <p>
+            <a href={CALC_URL} style={{ color: '#93c5fd' }}>
+              الحاسبة السريعة
+            </a>
+            {' · '}
             <a href="#det2" style={{ color: '#93c5fd' }}>
               العودة إلى البداية ↑
             </a>

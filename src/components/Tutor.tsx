@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Send, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { aiAvailable, askAI, type ChatTurn } from '../tutor/client';
-import { CHIPS, isEngineIntent, localReply, WELCOME, type LocalState } from '../tutor/local';
+import { CALC_URL, CHIPS, isEngineIntent, localReply, WELCOME, type LocalState } from '../tutor/local';
 import { RichText } from './RichText';
 import { EASE_OUT } from './ui';
 
@@ -211,7 +211,8 @@ export function Tutor() {
             <p className="tutor-note">
               {ai
                 ? 'الشرح من نموذج ذكاء اصطناعي وقد يخطئ؛ أما الأمثلة والتحقق والحسابات فتتم بالمحرك الرياضي الدقيق.'
-                : 'يعمل الآن بالشرح المحلي المبني على محتوى الدرس ومحرك رياضي دقيق. الذكاء الاصطناعي غير مفعّل على هذا الخادم.'}
+                : 'يعمل الآن بالشرح المحلي المبني على محتوى الدرس ومحرك رياضي دقيق. الذكاء الاصطناعي غير مفعّل على هذا الخادم.'}{' '}
+              <a href={CALC_URL}>الحاسبة السريعة</a>
             </p>
           </motion.div>
         )}
