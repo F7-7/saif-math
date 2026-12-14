@@ -178,6 +178,7 @@ export function Tutor() {
                     <i />
                     <i />
                   </span>
+                  {ai && <span className="typing-note">أ. سلطان يفكّر في الجواب…</span>}
                 </div>
               )}
             </div>

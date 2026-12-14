@@ -21,8 +21,8 @@ const ENABLED = MODE !== 'off';
 
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models';
 const GEMINI_KEY = (import.meta.env.VITE_GEMINI_KEY as string | undefined) ?? '';
-/** Free-tier models, tried in order when one is busy or unavailable. */
-const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest'];
+/** Free-tier Gemini 3 models, tried in order when one is busy (measured: 3.6 Flash answers in ~13 s with low thinking). */
+const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
 
 export async function aiAvailable(signal?: AbortSignal): Promise<boolean> {
   if (MODE === 'gemini') return GEMINI_KEY.length > 0; // each question is the real check; failures fall back to local answers
@@ -41,14 +41,15 @@ async function askGemini(history: ChatTurn[], signal?: AbortSignal): Promise<str
   const contents = history.slice(-10).map((t) => ({ role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.content.slice(0, 1500) }] }));
   let last = 'no model answered';
   for (const model of GEMINI_MODELS) {
-    const timeout = AbortSignal.timeout(30_000);
+    const timeout = AbortSignal.timeout(45_000);
     const res = await fetch(`${GEMINI}/${model}:generateContent`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 1500 },
+        // low thinking keeps a detailed answer near 10–15 s instead of a minute
+        generationConfig: { temperature: 0.3, maxOutputTokens: 2500, thinkingConfig: { thinkingLevel: 'low' } },
       }),
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     }).catch((e: unknown) => {

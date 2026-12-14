@@ -2835,3 +2835,9 @@ details.more[open] {
   display: grid;
   gap: 0.5rem;
 }
+.typing-note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
