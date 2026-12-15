@@ -2889,7 +2889,11 @@ details.more[open] {
 }
 .method-2 {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+}
+.method-2 > * {
+  min-width: 0;
 }
 @media (min-width: 900px) {
   .method-2 {
@@ -2906,4 +2910,31 @@ details.more[open] {
   font-weight: 800;
   color: #c2410c;
   background: #ffedd5;
+}
+
+/* Method 2 drawing: expansion by any row */
+.exp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.exp-presets button[aria-pressed='true'] {
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+.exp-rows {
+  margin-block: 0.5rem;
+}
+.exp-rows .best {
+  margin-inline-start: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #9a3412;
+  background: #ffedd5;
+}
+.tag.inline {
+  margin-inline: 0.3rem;
+  vertical-align: middle;
 }

@@ -5,6 +5,7 @@ import { StepByStep } from '../components/StepByStep';
 import { Tex } from '../components/Tex';
 import { Concept, Reveal, SectionHead } from '../components/ui';
 import { Det3Viz } from '../components/viz/Det3Viz';
+import { ExpansionViz } from '../components/viz/ExpansionViz';
 import { CHECK_2A, EXAMPLE_2 } from '../content/book';
 import { detChallenge } from '../content/factory';
 import { det3Diagonal, det3Expansion, vmatrix } from '../math/engine';
@@ -12,7 +13,7 @@ import { toMatrix } from '../math/rational';
 
 const M = toMatrix(EXAMPLE_2);
 const diag = det3Diagonal(M);
-const exp = det3Expansion(M);
+const exp = det3Expansion(M); // book: first row
 
 const c2a = detChallenge('check-2a', CHECK_2A, { source: 'تحقق من فهمك 2A — ص 85' });
 
@@ -55,23 +56,39 @@ export function Det3Section() {
             <div className="method-2">
               <ol className="easy-steps">
                 <li>
-                  إشارات الصف الأول ثابتة: <span className="chip-sign">+</span> ثم <span className="chip-sign">−</span> ثم{' '}
-                  <span className="chip-sign">+</span>. يعني العنصر الأوسط دائمًا قبله سالب.
+                  لكل موقع إشارة ثابتة مثل <b>رقعة الشطرنج</b>: نبدأ بـ <span className="chip-sign">+</span> في الزاوية العليا ثم
+                  نبدّل (الجدول بجانبها).
                 </li>
-                <li>خذ كل عنصر في الصف الأول، واحذف صفه وعموده، فتبقى محدِّدة 2×2 صغيرة.</li>
+                <li>
+                  اختر صفًا. الكتاب يستعمل الصف الأول، لكن <b>أي صف يعطي نفس الجواب</b>
+                  <span className="tag extra inline">إثرائي</span>. الأسهل الصف الذي فيه <b>صفر</b> أو <b>أرقام صغيرة</b>،
+                  لأن كل صفر يلغي حدًّا كاملًا.
+                </li>
+                <li>خذ كل عنصر في هذا الصف، واحذف صفه وعموده، فتبقى محدِّدة 2×2 صغيرة.</li>
                 <li>
                   احسب كل محدِّدة صغيرة مثل ما تعلّمنا: <span className="chip-plus">القطر الرئيس</span> −{' '}
                   <span className="chip-minus">القطر الآخر</span>.
                 </li>
-                <li>اضرب كل عنصر (بإشارته) في محدِّدته الصغيرة، واجمع الثلاثة.</li>
+                <li>اضرب كل عنصر بإشارته من الجدول في محدِّدته الصغيرة، واجمع الثلاثة.</li>
               </ol>
+              <div className="stack">
+                <p className="method-note">جدول الإشارات:</p>
+                <Tex block label="جدول الإشارات: الصف الأول + − +، الصف الثاني − + −، الصف الثالث + − +">
+                  {'\\begin{vmatrix} + & - & + \\\\ - & + & - \\\\ + & - & + \\end{vmatrix}'}
+                </Tex>
+                <p className="method-note">بالصف الأول (طريقة الكتاب):</p>
               <Tex block label="قانون الطريقة الثانية">
                 {
                   '\\begin{vmatrix} \\textcolor{#c2410c}{a} & \\textcolor{#c2410c}{b} & \\textcolor{#c2410c}{c} \\\\ d & e & f \\\\ g & h & i \\end{vmatrix} = \\textcolor{#c2410c}{+a}\\begin{vmatrix} e & f \\\\ h & i\\end{vmatrix} \\textcolor{#c2410c}{-\\,b}\\begin{vmatrix} d & f \\\\ g & i\\end{vmatrix} \\textcolor{#c2410c}{+\\,c}\\begin{vmatrix} d & e \\\\ g & h\\end{vmatrix}'
                 }
               </Tex>
+              </div>
             </div>
           </Concept>
+        </Reveal>
+
+        <Reveal>
+          <ExpansionViz />
         </Reveal>
 
         <Reveal>

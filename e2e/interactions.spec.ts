@@ -139,3 +139,21 @@ test('reduced motion: content is still fully visible', async ({ browser }) => {
   expect(op).toBeGreaterThan(0.95);
   await ctx.close();
 });
+
+test('method 2 drawing: picks the easiest row and expands it one press at a time', async ({ page }) => {
+  await page.goto('./#det3');
+  const viz = page.locator('#det3 .exp-viz');
+  await viz.scrollIntoViewIfNeeded();
+  await expect(viz.getByRole('button', { name: /الصف الثاني/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(viz.locator('.viz-caption p')).toContainText('الأسهل الصف الثاني');
+  const step = viz.getByRole('button', { name: 'خطوة', exact: true });
+  await step.click();
+  await expect(viz.locator('.viz-caption p')).toContainText('− ثم + ثم −');
+  await step.click();
+  await expect(viz.locator('.viz-caption')).toContainText('-261');
+  for (let i = 0; i < 3; i++) await step.click();
+  await expect(viz.locator('.viz-caption annotation')).toContainText('-93');
+  await viz.getByRole('button', { name: 'مصفوفة فيها أصفار' }).click();
+  for (let i = 0; i < 5; i++) await step.click();
+  await expect(viz.locator('.viz-caption annotation')).toContainText('76');
+});

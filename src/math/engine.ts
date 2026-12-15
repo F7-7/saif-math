@@ -205,63 +205,103 @@ export function det3Diagonal(m: Matrix): Det3DiagonalResult {
 }
 
 /** Second method in the book: expansion along the first row using 2×2 determinants. */
-export function det3Expansion(m: Matrix): { value: Rational; minors: Rational[]; steps: Step[] } {
-  const [[a, b, c], [d, e, f], [g, h, i]] = m;
-  const M1: Matrix = [
-    [e, f],
-    [h, i],
-  ];
-  const M2: Matrix = [
-    [d, f],
-    [g, i],
-  ];
-  const M3: Matrix = [
-    [d, e],
-    [g, h],
-  ];
-  const minors = [det2(M1), det2(M2), det2(M3)];
-  const value = a.mul(minors[0]).sub(b.mul(minors[1])).add(c.mul(minors[2]));
-  const terms = [a.mul(minors[0]), b.neg().mul(minors[1]), c.mul(minors[2])];
+export interface Det3ExpansionResult {
+  value: Rational;
+  /** The row we expand along (0, 1 or 2). */
+  row: number;
+  /** Position signs of that row, from the chessboard pattern. */
+  signs: ('+' | '-')[];
+  /** The 2×2 left after deleting the element's row and column. */
+  minorMatrices: Matrix[];
+  minors: Rational[];
+  /** sign × element × minor, one per element of the row. */
+  terms: Rational[];
+  steps: Step[];
+}
+
+const ROW_NAMES = ['الأول', 'الثاني', 'الثالث'];
+
+/** Position sign of (r, c): + in the top-left corner, then alternating like a chessboard. */
+export const posSign = (r: number, c: number): '+' | '-' => ((r + c) % 2 === 0 ? '+' : '-');
+
+/** The row with the most zeros, then the smallest numbers: the least work. */
+export function easiestRow(m: Matrix): number {
+  const score = (row: Rational[]) => [row.filter((v) => v.isZero()).length, -row.reduce((s, v) => s + Math.abs(v.toNumber()), 0)];
+  let best = 0;
+  for (let r = 1; r < 3; r++) {
+    const [z, a] = score(m[r]);
+    const [bz, ba] = score(m[best]);
+    if (z > bz || (z === bz && a > ba)) best = r;
+  }
+  return best;
+}
+
+/**
+ * Expansion along one row (the book uses the first row). Each element, with its
+ * position sign, multiplies the 2×2 left after deleting its row and column.
+ */
+export function det3Expansion(m: Matrix, row = 0): Det3ExpansionResult {
+  const els = m[row];
+  const signs = [0, 1, 2].map((k) => posSign(row, k));
+  const minorMatrices = [0, 1, 2].map((k) => m.filter((_, r) => r !== row).map((r) => r.filter((_, c) => c !== k)));
+  const minors = minorMatrices.map((x) => det2(x));
+  const terms = [0, 1, 2].map((k) => (signs[k] === '+' ? els[k] : els[k].neg()).mul(minors[k]));
+  const value = terms.reduce((acc, t) => acc.add(t), Rational.ZERO);
   const signedTerm = (t: Rational) => (t.isNegative() ? `- ${t.abs().toTex()}` : `+ ${t.toTex()}`);
   const NAMES = ['الأولى', 'الثانية', 'الثالثة'];
+  const SIGN_WORD = (sg: '+' | '-') => (sg === '+' ? '+' : '−');
+  const coef = (k: number) => (k === 0 && signs[k] === '+' ? els[k].toTex() : els[k].toTexParen());
+  const lead = (k: number) => (k === 0 && signs[k] === '+' ? O(coef(k)) : O(`${signs[k]}\\,${coef(k)}`));
 
   /** One small determinant, worked exactly like a 2×2 in the lesson. */
-  const minorStep = (Mx: Matrix, k: number, el: Rational): Step => {
+  const minorStep = (k: number): Step => {
+    const Mx = minorMatrices[k];
+    const el = els[k];
     const [[p, q], [r, t]] = Mx;
     const main = p.mul(t);
     const other = r.mul(q);
+    const zero = el.isZero() ? ' العنصر صفر، فهذا الحد كله صفر مهما كان ناتج المحدِّدة الصغيرة (وهذا سبب أن الصف الذي فيه صفر أسهل).' : '';
     return {
       title: `المحدِّدة الصغيرة ${NAMES[k]} (للعنصر $${O(el.toTex())}$)`,
-      why: `نحذف صف العنصر $${O(el.toTex())}$ وعموده، ونحل الباقي مثل محدِّدة $2\\times 2$ تمامًا: القطر الرئيس $${P(`${p.toTex()} \\times ${t.toTexParen()} = ${main.toTex()}`)}$، والقطر الآخر $${M(`${r.toTex()} \\times ${q.toTexParen()} = ${other.toTex()}`)}$، ثم نطرح.`,
+      why: `نحذف صف العنصر $${O(el.toTex())}$ وعموده، ونحل الباقي مثل محدِّدة $2\\times 2$ تمامًا: القطر الرئيس $${P(`${p.toTex()} \\times ${t.toTexParen()} = ${main.toTex()}`)}$، والقطر الآخر $${M(`${r.toTex()} \\times ${q.toTexParen()} = ${other.toTex()}`)}$، ثم نطرح.${zero}`,
       tex: `${vmatrix2c(Mx)} = ${P(`${p.toTex()}(${t.toTex()})`)} - ${M(`${r.toTexParen()}(${q.toTex()})`)} = ${P(main.toTex())} - ${M(other.toTexParen())} = ${minors[k].toTex()}`,
     };
   };
 
+  const table = [0, 1, 2]
+    .map((r) => [0, 1, 2].map((c) => (r === row ? O(`\\boxed{${posSign(r, c)}}`) : posSign(r, c))).join(' & '))
+    .join(' \\\\ ');
+  const minusTerms = [0, 1, 2].filter((k) => signs[k] === '-');
+
   return {
     value,
+    row,
+    signs,
+    minorMatrices,
     minors,
+    terms,
     steps: [
       {
-        title: 'أولًا: إشارات الصف الأول + ثم − ثم +',
-        why: 'كل موقع في المحدِّدة له إشارة ثابتة، تتبادل مثل رقعة الشطرنج. نستعمل الصف الأول فقط، فالعنصر الأول يأخذ $+$، والعنصر الأوسط يأخذ $-$، والعنصر الأخير يأخذ $+$.',
-        tex: `\\begin{vmatrix} ${O('\\boxed{+}')} & ${O('\\boxed{-}')} & ${O('\\boxed{+}')} \\\\ - & + & - \\\\ + & - & + \\end{vmatrix}`,
+        title: `أولًا: إشارات الصف ${ROW_NAMES[row]} ${signs.map(SIGN_WORD).join(' ثم ')}`,
+        why: `كل موقع في المحدِّدة له إشارة ثابتة، تتبادل مثل رقعة الشطرنج: نبدأ بـ $+$ في الزاوية العليا ثم نبدّل. نستعمل الصف ${ROW_NAMES[row]}، فإشاراته: ${signs.map((sg) => `$${sg}$`).join(' ثم ')}.`,
+        tex: `\\begin{vmatrix} ${table} \\end{vmatrix}`,
       },
       {
-        title: 'نفكّ المحدِّدة باستعمال عناصر الصف الأول',
-        why: `نأخذ كل عنصر من الصف الأول مع إشارته، ونضربه في محدِّدة $2\\times 2$ الصغيرة التي تبقى بعد حذف صفه وعموده. لاحظ الإشارة $-$ قبل العنصر الأوسط $${b.toTex()}$.`,
-        tex: `${vmatrix(m)} = ${O(`+\\,${a.toTex()}`)}${vmatrix(M1)} ${O(`-\\,${b.toTexParen()}`)}${vmatrix(M2)} ${O(`+\\,${c.toTexParen()}`)}${vmatrix(M3)}`,
+        title: `نفكّ المحدِّدة باستعمال عناصر الصف ${ROW_NAMES[row]}`,
+        why: `نأخذ كل عنصر من الصف ${ROW_NAMES[row]} مع إشارته، ونضربه في محدِّدة $2\\times 2$ الصغيرة التي تبقى بعد حذف صفه وعموده.${minusTerms.length ? ` لاحظ الإشارة $-$ قبل ${minusTerms.map((k) => `$${els[k].toTex()}$`).join(' و')}.` : ''}`,
+        tex: `${vmatrix(m)} = ${[0, 1, 2].map((k) => `${O(`${signs[k]}\\,${coef(k)}`)}${vmatrix(minorMatrices[k])}`).join(' ')}`,
       },
-      minorStep(M1, 0, a),
-      minorStep(M2, 1, b),
-      minorStep(M3, 2, c),
+      minorStep(0),
+      minorStep(1),
+      minorStep(2),
       {
         title: 'نعوِّض بنواتج المحدِّدات الصغيرة',
         why: 'نضع ناتج كل محدِّدة صغيرة مكانها، ونُبقي الإشارة التي أمام كل عنصر كما هي.',
-        tex: `= ${O(a.toTex())}${minors[0].toTexParen()} ${O(`-\\,${b.toTexParen()}`)}${minors[1].toTexParen()} ${O(`+\\,${c.toTexParen()}`)}${minors[2].toTexParen()}`,
+        tex: `= ${[0, 1, 2].map((k) => `${lead(k)}${minors[k].toTexParen()}`).join(' ')}`,
       },
       {
         title: 'نضرب كل حد مع إشارته',
-        why: `الحد الأوسط: $-${b.toTexParen()} \\times ${minors[1].toTexParen()} = ${terms[1].toTex()}$. تذكّر: سالب × سالب = موجب، وسالب × موجب = سالب.`,
+        why: `${minusTerms.map((k) => `$-${els[k].toTexParen()} \\times ${minors[k].toTexParen()} = ${terms[k].toTex()}$`).join('، ')}${minusTerms.length ? '. ' : ''}تذكّر: سالب × سالب = موجب، وسالب × موجب = سالب.`,
         tex: `= ${terms[0].toTex()} ${signedTerm(terms[1])} ${signedTerm(terms[2])}`,
       },
       {
