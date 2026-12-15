@@ -110,15 +110,32 @@ export function Det3Section() {
             <p className="example-prompt">أوجد قيمة المحدِّدة باستعمال قاعدة الأقطار، ثم باستعمال محدِّدة المصفوفة 2×2:</p>
             <Tex block>{vmatrix(M)}</Tex>
             <div role="tabpanel" style={{ marginTop: '1rem' }}>
-              <StepByStep
-                key={method}
-                steps={method === 'diag' ? diag.steps : exp.steps}
-                result={
-                  <span className="result-pill">
-                    قيمة المحدِّدة = <Tex>{diag.value.toTex()}</Tex>
-                  </span>
-                }
-              />
+              {method === 'diag' ? (
+                <StepByStep
+                  key="diag"
+                  steps={diag.steps}
+                  result={
+                    <span className="result-pill">
+                      قيمة المحدِّدة = <Tex>{diag.value.toTex()}</Tex>
+                    </span>
+                  }
+                />
+              ) : (
+                <div className="stack">
+                  <ExpansionViz key="exp" bookRow={0} />
+                  <details className="more">
+                    <summary>الخطوات مكتوبة</summary>
+                    <StepByStep
+                      steps={exp.steps}
+                      result={
+                        <span className="result-pill">
+                          قيمة المحدِّدة = <Tex>{exp.value.toTex()}</Tex>
+                        </span>
+                      }
+                    />
+                  </details>
+                </div>
+              )}
             </div>
           </div>
         </Reveal>

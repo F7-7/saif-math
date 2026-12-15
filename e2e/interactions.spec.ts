@@ -142,7 +142,7 @@ test('reduced motion: content is still fully visible', async ({ browser }) => {
 
 test('method 2 drawing: picks the easiest row and expands it one press at a time', async ({ page }) => {
   await page.goto('./#det3');
-  const viz = page.locator('#det3 .exp-viz');
+  const viz = page.locator('#det3 .exp-viz:not(.exp-book)');
   await viz.scrollIntoViewIfNeeded();
   await expect(viz.getByRole('button', { name: /الصف الثاني/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(viz.locator('.viz-caption p')).toContainText('الأسهل الصف الثاني');
@@ -156,4 +156,24 @@ test('method 2 drawing: picks the easiest row and expands it one press at a time
   await viz.getByRole('button', { name: 'مصفوفة فيها أصفار' }).click();
   for (let i = 0; i < 5; i++) await step.click();
   await expect(viz.locator('.viz-caption annotation')).toContainText('76');
+});
+
+test('Example 2, method 2: solved by the moving drawing along the first row, written steps folded', async ({ page }) => {
+  await page.goto('./#det3');
+  await page.locator('#det3').getByRole('tab', { name: /الطريقة 2/ }).click();
+  const viz = page.locator('#det3 .exp-book');
+  await viz.scrollIntoViewIfNeeded();
+  await expect(viz.getByRole('button', { name: /الصف الثاني/ })).toHaveCount(0); // book: first row only
+  await expect(viz.locator('.viz-caption p')).toContainText('بالصف الأول مثل الكتاب');
+  const step = viz.getByRole('button', { name: 'خطوة', exact: true });
+  await step.click();
+  await expect(viz.locator('.viz-caption p')).toContainText('+ ثم − ثم +');
+  await step.click();
+  await expect(viz.locator('.viz-caption')).toContainText('-48');
+  for (let i = 0; i < 3; i++) await step.click();
+  await expect(viz.locator('.viz-caption annotation')).toContainText('-93');
+  const written = page.locator('#det3 details.more', { hasText: 'الخطوات مكتوبة' });
+  await expect(written).not.toHaveAttribute('open', '');
+  await written.locator('summary').click();
+  await expect(written.locator('.steps li').first()).toBeVisible();
 });
