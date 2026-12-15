@@ -2880,3 +2880,30 @@ details.more[open] {
   box-shadow: 0 0 0 2px var(--blue-400);
   transition: box-shadow 200ms ease;
 }
+
+/* 3×3: the two methods */
+.method-note {
+  margin: 0.75rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+.method-2 {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .method-2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.chip-sign {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.6em;
+  padding: 0 0.3em;
+  border-radius: 6px;
+  font-weight: 800;
+  color: #c2410c;
+  background: #ffedd5;
+}

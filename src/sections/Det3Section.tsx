@@ -25,13 +25,13 @@ export function Det3Section() {
           index="02"
           pages="84–85"
           title={<span id="det3-title">محدِّدة الدرجة الثالثة</span>}
-          en="Third-order determinant · Diagonal rule"
-          lead="نفس فكرة 2×2، لكن بثلاثة أقطار في كل اتجاه. الطريقة اسمها قاعدة الأقطار."
+          en="Third-order determinant · Two methods"
+          lead="لحساب محدِّدة 3×3 عندنا طريقتان، والاثنتان تعطيان نفس الجواب: قاعدة الأقطار، أو تحويلها إلى محدِّدات 2×2. اختر الطريقة التي ترتاح لها، واستعمل الثانية للتأكد."
         />
 
         <div className="grid-2">
           <Reveal className="stack">
-            <Concept title="قاعدة الأقطار في 4 خطوات">
+            <Concept label="الطريقة 1" title="قاعدة الأقطار في 4 خطوات">
               <ol className="easy-steps">
                 <li>انسخ العمود الأول والثاني على يمين المحدِّدة.</li>
                 <li>
@@ -42,21 +42,37 @@ export function Det3Section() {
                 </li>
                 <li>المحدِّدة = مجموع النازل − مجموع الصاعد.</li>
               </ol>
+              <p className="method-note">الرسمة بجانبها تمشي معك في هذه الطريقة خطوة خطوة.</p>
             </Concept>
-            <details className="more">
-              <summary>طريقة ثانية (اختيارية): باستعمال محدِّدات 2×2</summary>
-              <Tex block>
-                {
-                  '\\begin{vmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{vmatrix} = a\\begin{vmatrix} e & f \\\\ h & i\\end{vmatrix} - b\\begin{vmatrix} d & f \\\\ g & i\\end{vmatrix} + c\\begin{vmatrix} d & e \\\\ g & h\\end{vmatrix}'
-                }
-              </Tex>
-              <p className="muted">انتبه للإشارات: + ثم − ثم +.</p>
-            </details>
           </Reveal>
           <Reveal delay={0.1}>
             <Det3Viz initial={EXAMPLE_2} label="محدِّدة المثال 2 — ص 84" />
           </Reveal>
         </div>
+
+        <Reveal>
+          <Concept label="الطريقة 2" title="باستعمال محدِّدات 2×2 (عناصر الصف الأول)">
+            <div className="method-2">
+              <ol className="easy-steps">
+                <li>
+                  إشارات الصف الأول ثابتة: <span className="chip-sign">+</span> ثم <span className="chip-sign">−</span> ثم{' '}
+                  <span className="chip-sign">+</span>. يعني العنصر الأوسط دائمًا قبله سالب.
+                </li>
+                <li>خذ كل عنصر في الصف الأول، واحذف صفه وعموده، فتبقى محدِّدة 2×2 صغيرة.</li>
+                <li>
+                  احسب كل محدِّدة صغيرة مثل ما تعلّمنا: <span className="chip-plus">القطر الرئيس</span> −{' '}
+                  <span className="chip-minus">القطر الآخر</span>.
+                </li>
+                <li>اضرب كل عنصر (بإشارته) في محدِّدته الصغيرة، واجمع الثلاثة.</li>
+              </ol>
+              <Tex block label="قانون الطريقة الثانية">
+                {
+                  '\\begin{vmatrix} \\textcolor{#c2410c}{a} & \\textcolor{#c2410c}{b} & \\textcolor{#c2410c}{c} \\\\ d & e & f \\\\ g & h & i \\end{vmatrix} = \\textcolor{#c2410c}{+a}\\begin{vmatrix} e & f \\\\ h & i\\end{vmatrix} \\textcolor{#c2410c}{-\\,b}\\begin{vmatrix} d & f \\\\ g & i\\end{vmatrix} \\textcolor{#c2410c}{+\\,c}\\begin{vmatrix} d & e \\\\ g & h\\end{vmatrix}'
+                }
+              </Tex>
+            </div>
+          </Concept>
+        </Reveal>
 
         <Reveal>
           <div className="panel">
@@ -67,10 +83,10 @@ export function Det3Section() {
               </h3>
               <div className="seg" role="tablist" aria-label="طريقة الحل">
                 <button type="button" role="tab" aria-selected={method === 'diag'} onClick={() => setMethod('diag')}>
-                  قاعدة الأقطار
+                  الطريقة 1: الأقطار
                 </button>
                 <button type="button" role="tab" aria-selected={method === 'exp'} onClick={() => setMethod('exp')}>
-                  محدِّدات 2×2
+                  الطريقة 2: محدِّدات 2×2
                 </button>
               </div>
             </div>
