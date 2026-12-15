@@ -196,7 +196,7 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
 
       <div className="viz-caption" aria-live="polite">
         <p>{CAPTIONS[phase]}</p>
-        <motion.div key={`${phase}-${src.m.join()}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+        <motion.div key={`${phase}-${src.m.join()}`} initial={{ opacity: 0, transform: 'translateY(6px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ ease: EASE_OUT, duration: 0.3 }}>
           {activeDown >= 0 && (
             <Tex>{`\\color{#0891b2}{${prodTex(res.down[activeDown].factors)} = ${res.down[activeDown].value.toTex()}}`}</Tex>
           )}

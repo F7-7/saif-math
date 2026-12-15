@@ -2938,3 +2938,54 @@ details.more[open] {
   margin-inline: 0.3rem;
   vertical-align: middle;
 }
+
+/* Drawing captions: the worked line is the point of each step, so it reads large */
+.viz-caption > div .tex:not(.tex-block) {
+  font-size: 1.2rem;
+}
+.viz-caption .tex-block {
+  font-size: 1.05rem;
+  padding-block: 0.25rem;
+}
+@media (max-width: 480px) {
+  .viz-caption > div .tex:not(.tex-block) {
+    font-size: 1.1rem;
+  }
+  .viz-caption .tex-block {
+    font-size: 0.98rem;
+  }
+}
+
+/* Method 2: compact row picker on one line */
+.exp-rows-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+.exp-rows-label {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  flex: none;
+}
+.exp-rows-wrap .seg {
+  margin: 0;
+  flex: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.exp-rows-wrap .seg button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 0.4rem;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .exp-rows .best {
+    display: block;
+    margin: 0.1rem auto 0;
+    inline-size: fit-content;
+  }
+}

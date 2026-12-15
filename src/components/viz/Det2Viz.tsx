@@ -120,7 +120,7 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
       <div className="viz-caption" aria-live="polite">
         <p>{CAPTIONS[phase]}</p>
         {nums && (
-          <motion.div key={phase} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+          <motion.div key={phase} initial={{ opacity: 0, transform: 'translateY(6px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ ease: EASE_OUT, duration: 0.3 }}>
             {phase === 1 && <Tex>{`\\color{#0e7490}{${parsed[0]!.toTex()} \\times ${parsed[3]!.toTexParen()} = ${nums.main.toTex()}}`}</Tex>}
             {phase === 2 && <Tex>{`\\color{#7c3aed}{${parsed[2]!.toTex()} \\times ${parsed[1]!.toTexParen()} = ${nums.other.toTex()}}`}</Tex>}
             {phase === 3 && (
