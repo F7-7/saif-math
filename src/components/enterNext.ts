@@ -19,11 +19,3 @@ export function enterToNext(e: KeyboardEvent<HTMLInputElement>) {
     e.currentTarget.blur();
   }
 }
-
-/** The phone keyboard's Enter key reads «التالي» except on the last box. */
-export function enterHint(el: HTMLInputElement | null) {
-  if (!el) return;
-  const group = el.closest('[data-enter-group]');
-  const boxes = group ? [...group.querySelectorAll('input')] : [];
-  el.setAttribute('enterkeyhint', boxes.at(-1) === el ? 'done' : 'next');
-}

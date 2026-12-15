@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { enterHint, enterToNext } from '../enterNext';
+import { enterToNext } from '../enterNext';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { det2 } from '../../math/engine';
@@ -157,7 +157,7 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
                 className="mini-input"
                 aria-label={['a', 'b', 'c', 'd'][i]}
                 value={v}
-                ref={enterHint}
+                enterKeyHint={i === 3 ? 'done' : 'next'}
                 onKeyDown={enterToNext}
                 aria-invalid={!Rational.parse(v)}
                 onChange={(e) => {

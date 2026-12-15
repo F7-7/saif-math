@@ -114,6 +114,7 @@ test('solver: fits small screens, no console errors, accessible', async ({ page,
 
 test('solver: Enter jumps to the next box, so numbers can be typed without tapping each one', async ({ page }) => {
   await open(page);
+  await kind(page, 'محدِّدة الدرجة الثانية').click();
   await kind(page, 'محدِّدة الدرجة الثالثة').click();
   const vals = ['1', '9', '11', '1', '4', '6', '1', '15', '3'];
   await boxes(page).first().click();
@@ -126,4 +127,10 @@ test('solver: Enter jumps to the next box, so numbers can be typed without tappi
   await expect(answer(page)).toContainText('70');
   await expect(boxes(page).first()).toHaveAttribute('enterkeyhint', 'next');
   await expect(boxes(page).nth(8)).toHaveAttribute('enterkeyhint', 'done');
+  // switching size keeps «Done» on the real last box only
+  await kind(page, 'محدِّدة الدرجة الثانية').click();
+  await kind(page, 'محدِّدة الدرجة الثالثة').click();
+  await expect(boxes(page).nth(4)).toHaveAttribute('enterkeyhint', 'next');
+  await expect(boxes(page).locator('xpath=.')).toHaveCount(9);
+  await expect(page.locator('.sv-work input[enterkeyhint="done"]')).toHaveCount(1);
 });

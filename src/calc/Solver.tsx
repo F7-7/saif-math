@@ -181,7 +181,7 @@ export function Solver() {
             {(tool === 'det2' || tool === 'det3') && (
               <div className="matrix-input" data-enter-group style={{ gridTemplateColumns: `repeat(${grid.length}, auto)` }}>
                 {grid.map((row, r) =>
-                  row.map((v, c) => <Cell key={`${r}-${c}`} value={v} label={`الصف ${r + 1}، العمود ${c + 1}`} invalid={invalid(v)} onChange={(x) => setCell(r, c, x)} />),
+                  row.map((v, c) => <Cell key={`${r}-${c}`} last={r === grid.length - 1 && c === row.length - 1} value={v} label={`الصف ${r + 1}، العمود ${c + 1}`} invalid={invalid(v)} onChange={(x) => setCell(r, c, x)} />),
                 )}
               </div>
             )}
@@ -194,7 +194,7 @@ export function Solver() {
                     <span>(</span>
                     <Cell value={row[0]} label={`x للرأس ${['A', 'B', 'C'][r]}`} invalid={invalid(row[0])} onChange={(x) => setCell(r, 0, x)} />
                     <span>,</span>
-                    <Cell value={row[1]} label={`y للرأس ${['A', 'B', 'C'][r]}`} invalid={invalid(row[1])} onChange={(x) => setCell(r, 1, x)} />
+                    <Cell last={r === grid.length - 1} value={row[1]} label={`y للرأس ${['A', 'B', 'C'][r]}`} invalid={invalid(row[1])} onChange={(x) => setCell(r, 1, x)} />
                     <span>)</span>
                   </div>
                 ))}
@@ -215,7 +215,7 @@ export function Solver() {
                           </span>
                         </span>
                       ))}
-                      <Cell value={row[vars.length]} label={`ثابت المعادلة ${r + 1}`} invalid={invalid(row[vars.length])} onChange={(x) => setCell(r, vars.length, x)} />
+                      <Cell last={r === grid.length - 1} value={row[vars.length]} label={`ثابت المعادلة ${r + 1}`} invalid={invalid(row[vars.length])} onChange={(x) => setCell(r, vars.length, x)} />
                     </div>
                   );
                 })}

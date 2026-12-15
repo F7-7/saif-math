@@ -1,7 +1,7 @@
 import { Calculator, Grid2x2, Grid3x3, Sigma, Triangle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Tex } from '../components/Tex';
-import { enterHint, enterToNext } from '../components/enterNext';
+import { enterToNext } from '../components/enterNext';
 import { EXAMPLE_1A, EXAMPLE_2, EXAMPLE_3, EXAMPLE_4, EXAMPLE_5 } from '../content/book';
 import { cramer, det2Steps, det3Diagonal, triangleArea, type Step } from '../math/engine';
 import { Rational } from '../math/rational';
@@ -115,7 +115,20 @@ function ResultPill({ label, tex, bad, note }: { label: string; tex: string; bad
   );
 }
 
-export function Cell({ value, onChange, label, invalid }: { value: string; onChange: (v: string) => void; label: string; invalid: boolean }) {
+export function Cell({
+  value,
+  onChange,
+  label,
+  invalid,
+  last = false,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  label: string;
+  invalid: boolean;
+  /** The last box of its group: the phone keyboard shows «Done» instead of «Next». */
+  last?: boolean;
+}) {
   return (
     <input
       className="mini-input"
@@ -125,7 +138,7 @@ export function Cell({ value, onChange, label, invalid }: { value: string; onCha
       inputMode="text"
       autoComplete="off"
       spellCheck={false}
-      ref={enterHint}
+      enterKeyHint={last ? 'done' : 'next'}
       onKeyDown={enterToNext}
       onChange={(e) => onChange(e.target.value)}
     />
