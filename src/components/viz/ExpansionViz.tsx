@@ -190,7 +190,7 @@ export function ExpansionViz({ bookRow }: { bookRow?: number } = {}) {
         </>
       )}
 
-      <svg viewBox={L.vb} style={{ direction: 'ltr' }} role="img" aria-label={`رسم متحرك لفكّ محدِّدة 3×3 باستعمال الصف ${ORDINAL[row]}`}>
+      <svg className="viz-exp" viewBox={L.vb} style={{ direction: 'ltr' }} role="img" aria-label={`رسم متحرك لفكّ محدِّدة 3×3 باستعمال الصف ${ORDINAL[row]}`}>
         <line x1="28" y1="25" x2="28" y2="245" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
         <line x1="284" y1="25" x2="284" y2="245" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
 

@@ -2983,3 +2983,21 @@ details.more[open] {
     inline-size: fit-content;
   }
 }
+
+/* On laptops a drawing never grows past a comfortable reading size
+   (phones are narrower than these caps, so they are unchanged). */
+.viz svg.viz-2x2 {
+  max-inline-size: 26rem;
+}
+.viz svg.viz-3x3 {
+  max-inline-size: 34rem;
+}
+.viz svg.viz-exp {
+  max-inline-size: 38rem;
+}
+.panel .viz,
+.challenge .viz,
+.viz.exp-viz {
+  max-inline-size: 46rem;
+  margin-inline: auto;
+}

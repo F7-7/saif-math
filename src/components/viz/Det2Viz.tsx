@@ -76,7 +76,7 @@ export function Det2Viz({ initial, fixed = false }: { initial: string[][]; fixed
 
   return (
     <div className="viz">
-      <svg viewBox="0 0 360 210" style={{ direction: 'ltr' }} role="img" aria-label="رسم متحرك لحساب محدِّدة الدرجة الثانية بالقطرين">
+      <svg className="viz-2x2" viewBox="0 0 360 210" style={{ direction: 'ltr' }} role="img" aria-label="رسم متحرك لحساب محدِّدة الدرجة الثانية بالقطرين">
         {/* determinant bars */}
         <line x1="52" y1="22" x2="52" y2="188" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
         <line x1="308" y1="22" x2="308" y2="188" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />

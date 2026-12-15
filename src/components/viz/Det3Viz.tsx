@@ -79,7 +79,7 @@ export function Det3Viz({ initial, label, fixed = false }: { initial: string[][]
         </div>
       )}
 
-      <svg viewBox="0 0 520 264" style={{ direction: 'ltr' }} role="img" aria-label="رسم متحرك لقاعدة الأقطار لحساب محدِّدة الدرجة الثالثة">
+      <svg className="viz-3x3" viewBox="0 0 520 264" style={{ direction: 'ltr' }} role="img" aria-label="رسم متحرك لقاعدة الأقطار لحساب محدِّدة الدرجة الثالثة">
         <line x1="36" y1="24" x2="36" y2="240" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
         <line x1="305" y1="24" x2="305" y2="240" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
 
