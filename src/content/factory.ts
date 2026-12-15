@@ -32,6 +32,7 @@ export function detChallenge(
     extra: opts.extra,
     prompt: opts.prompt ?? 'أوجد قيمة المحدِّدة:',
     tex: vmatrix(M),
+    matrix: m,
     fields: [{ label: 'قيمة المحدِّدة', answer: det(M) }],
     hints: is3
       ? [

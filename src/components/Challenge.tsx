@@ -7,6 +7,8 @@ import { InlineText } from './RichText';
 import { StepByStep } from './StepByStep';
 import { Tex } from './Tex';
 import { EASE_OUT } from './ui';
+import { Det2Viz } from './viz/Det2Viz';
+import { Det3Viz } from './viz/Det3Viz';
 
 export type Level = 'easy' | 'mid' | 'hard';
 const LEVEL_LABEL: Record<Level, string> = { easy: 'مستوى أساسي', mid: 'مستوى متوسط', hard: 'تحدٍّ' };
@@ -29,6 +31,8 @@ export interface NumericChallenge extends Base {
   /** Built lazily so the worked solution is never computed before it is needed. */
   solution: () => { steps: Step[]; checks?: Step[] };
   explain?: string;
+  /** For a determinant question: the solution is shown as the step-by-step drawing. */
+  matrix?: string[][];
 }
 
 export interface McqChallenge extends Base {
@@ -318,11 +322,20 @@ export function Challenge({
           </div>
         </div>
       )}
-      {solution && (
-        <div style={{ marginTop: '1rem' }}>
-          <StepByStep steps={solution.steps} checks={solution.checks} startAll />
-        </div>
-      )}
+      {solution &&
+        (data.kind === 'numeric' && data.matrix ? (
+          <div className="stack" style={{ marginTop: '1rem' }}>
+            {data.matrix.length === 2 ? <Det2Viz initial={data.matrix} fixed /> : <Det3Viz initial={data.matrix} label="" fixed />}
+            <details className="more">
+              <summary>الخطوات مكتوبة</summary>
+              <StepByStep steps={solution.steps} checks={solution.checks} startAll />
+            </details>
+          </div>
+        ) : (
+          <div style={{ marginTop: '1rem' }}>
+            <StepByStep steps={solution.steps} checks={solution.checks} startAll />
+          </div>
+        ))}
     </div>
   );
 }

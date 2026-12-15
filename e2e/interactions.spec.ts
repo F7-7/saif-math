@@ -184,3 +184,21 @@ test('Example 2, method 2: solved by the moving drawing along the first row, wri
   await written.locator('summary').click();
   await expect(written.locator('.steps li').first()).toBeVisible();
 });
+
+test('try it yourself: the solution of a determinant question is the drawing, written steps folded', async ({ page }) => {
+  await page.goto('./#det2');
+  const card = page.locator('#det2 .challenge').first();
+  await card.scrollIntoViewIfNeeded();
+  await card.locator('input').first().fill('5');
+  await card.getByRole('button', { name: 'تحقّق' }).click();
+  await card.getByRole('button', { name: 'أظهر الحل' }).click();
+  const viz = card.locator('.viz');
+  await expect(viz).toBeVisible();
+  await expect(viz.locator('input')).toHaveCount(0);
+  const step = viz.getByRole('button', { name: 'خطوة', exact: true });
+  for (let i = 0; i < 3; i++) await step.click();
+  // −6(8) − 10(−7) = −48 + 70 = 22
+  await expect(viz.locator('.viz-caption annotation')).toContainText('22');
+  const written = card.locator('details.more', { hasText: 'الخطوات مكتوبة' });
+  await expect(written).not.toHaveAttribute('open', '');
+});
