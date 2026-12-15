@@ -43,53 +43,45 @@ export function Det3Section() {
                 </li>
                 <li>المحدِّدة = مجموع النازل − مجموع الصاعد.</li>
               </ol>
-              <p className="method-note">الرسمة بجانبها تمشي معك في هذه الطريقة خطوة خطوة.</p>
+              <p className="method-note">تشوفها متحركة في مثال 2 تحت.</p>
             </Concept>
           </Reveal>
           <Reveal delay={0.1}>
-            <Det3Viz initial={EXAMPLE_2} label="محدِّدة المثال 2 — ص 84" />
+            <Concept label="الطريقة 2" title="باستعمال محدِّدات 2×2 (عناصر الصف الأول)">
+              <div className="method-2">
+                <ol className="easy-steps">
+                  <li>
+                    لكل موقع إشارة ثابتة مثل <b>رقعة الشطرنج</b>: نبدأ بـ <span className="chip-sign">+</span> في الزاوية العليا ثم نبدّل
+                    (الجدول تحت).
+                  </li>
+                  <li>
+                    اختر صفًا. الكتاب يستعمل الصف الأول، لكن <b>أي صف يعطي نفس الجواب</b>
+                    <span className="tag extra inline">إثرائي</span>. الأسهل الصف الذي فيه <b>صفر</b> أو <b>أرقام صغيرة</b>، لأن كل صفر يلغي
+                    حدًّا كاملًا.
+                  </li>
+                  <li>خذ كل عنصر في هذا الصف، واحذف صفه وعموده، فتبقى محدِّدة 2×2 صغيرة.</li>
+                  <li>
+                    احسب كل محدِّدة صغيرة مثل ما تعلّمنا: <span className="chip-plus">القطر الرئيس</span> −{' '}
+                    <span className="chip-minus">القطر الآخر</span>.
+                  </li>
+                  <li>اضرب كل عنصر بإشارته من الجدول في محدِّدته الصغيرة، واجمع الثلاثة.</li>
+                </ol>
+                <div className="stack">
+                  <p className="method-note">جدول الإشارات:</p>
+                  <Tex block label="جدول الإشارات: الصف الأول + − +، الصف الثاني − + −، الصف الثالث + − +">
+                    {'\\begin{vmatrix} + & - & + \\\\ - & + & - \\\\ + & - & + \\end{vmatrix}'}
+                  </Tex>
+                  <p className="method-note">بالصف الأول (طريقة الكتاب):</p>
+                  <Tex block label="قانون الطريقة الثانية">
+                    {
+                      '\\begin{vmatrix} \\textcolor{#c2410c}{a} & \\textcolor{#c2410c}{b} & \\textcolor{#c2410c}{c} \\\\ d & e & f \\\\ g & h & i \\end{vmatrix} = \\textcolor{#c2410c}{+a}\\begin{vmatrix} e & f \\\\ h & i\\end{vmatrix} \\textcolor{#c2410c}{-\\,b}\\begin{vmatrix} d & f \\\\ g & i\\end{vmatrix} \\textcolor{#c2410c}{+\\,c}\\begin{vmatrix} d & e \\\\ g & h\\end{vmatrix}'
+                    }
+                  </Tex>
+                </div>
+              </div>
+            </Concept>
           </Reveal>
         </div>
-
-        <Reveal>
-          <Concept label="الطريقة 2" title="باستعمال محدِّدات 2×2 (عناصر الصف الأول)">
-            <div className="method-2">
-              <ol className="easy-steps">
-                <li>
-                  لكل موقع إشارة ثابتة مثل <b>رقعة الشطرنج</b>: نبدأ بـ <span className="chip-sign">+</span> في الزاوية العليا ثم
-                  نبدّل (الجدول بجانبها).
-                </li>
-                <li>
-                  اختر صفًا. الكتاب يستعمل الصف الأول، لكن <b>أي صف يعطي نفس الجواب</b>
-                  <span className="tag extra inline">إثرائي</span>. الأسهل الصف الذي فيه <b>صفر</b> أو <b>أرقام صغيرة</b>،
-                  لأن كل صفر يلغي حدًّا كاملًا.
-                </li>
-                <li>خذ كل عنصر في هذا الصف، واحذف صفه وعموده، فتبقى محدِّدة 2×2 صغيرة.</li>
-                <li>
-                  احسب كل محدِّدة صغيرة مثل ما تعلّمنا: <span className="chip-plus">القطر الرئيس</span> −{' '}
-                  <span className="chip-minus">القطر الآخر</span>.
-                </li>
-                <li>اضرب كل عنصر بإشارته من الجدول في محدِّدته الصغيرة، واجمع الثلاثة.</li>
-              </ol>
-              <div className="stack">
-                <p className="method-note">جدول الإشارات:</p>
-                <Tex block label="جدول الإشارات: الصف الأول + − +، الصف الثاني − + −، الصف الثالث + − +">
-                  {'\\begin{vmatrix} + & - & + \\\\ - & + & - \\\\ + & - & + \\end{vmatrix}'}
-                </Tex>
-                <p className="method-note">بالصف الأول (طريقة الكتاب):</p>
-              <Tex block label="قانون الطريقة الثانية">
-                {
-                  '\\begin{vmatrix} \\textcolor{#c2410c}{a} & \\textcolor{#c2410c}{b} & \\textcolor{#c2410c}{c} \\\\ d & e & f \\\\ g & h & i \\end{vmatrix} = \\textcolor{#c2410c}{+a}\\begin{vmatrix} e & f \\\\ h & i\\end{vmatrix} \\textcolor{#c2410c}{-\\,b}\\begin{vmatrix} d & f \\\\ g & i\\end{vmatrix} \\textcolor{#c2410c}{+\\,c}\\begin{vmatrix} d & e \\\\ g & h\\end{vmatrix}'
-                }
-              </Tex>
-              </div>
-            </div>
-          </Concept>
-        </Reveal>
-
-        <Reveal>
-          <ExpansionViz />
-        </Reveal>
 
         <Reveal>
           <div className="panel">
@@ -111,15 +103,20 @@ export function Det3Section() {
             <Tex block>{vmatrix(M)}</Tex>
             <div role="tabpanel" style={{ marginTop: '1rem' }}>
               {method === 'diag' ? (
-                <StepByStep
-                  key="diag"
-                  steps={diag.steps}
-                  result={
-                    <span className="result-pill">
-                      قيمة المحدِّدة = <Tex>{diag.value.toTex()}</Tex>
-                    </span>
-                  }
-                />
+                <div className="stack">
+                  <Det3Viz key="diag" initial={EXAMPLE_2} label="مثال 2 — ص 84" fixed />
+                  <details className="more">
+                    <summary>الخطوات مكتوبة</summary>
+                    <StepByStep
+                      steps={diag.steps}
+                      result={
+                        <span className="result-pill">
+                          قيمة المحدِّدة = <Tex>{diag.value.toTex()}</Tex>
+                        </span>
+                      }
+                    />
+                  </details>
+                </div>
               ) : (
                 <div className="stack">
                   <ExpansionViz key="exp" bookRow={0} />
@@ -138,6 +135,10 @@ export function Det3Section() {
               )}
             </div>
           </div>
+        </Reveal>
+
+        <Reveal>
+          <ExpansionViz />
         </Reveal>
 
         <Reveal>

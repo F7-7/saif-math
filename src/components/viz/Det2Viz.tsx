@@ -23,7 +23,8 @@ const CAPTIONS = [
   'نطرح ناتج القطر الآخر من ناتج القطر الرئيس.',
 ];
 
-export function Det2Viz({ initial }: { initial: string[][] }) {
+/** fixed: a book example, so its numbers cannot be edited. */
+export function Det2Viz({ initial, fixed = false }: { initial: string[][]; fixed?: boolean }) {
   const [raw, setRaw] = useState<string[]>(initial.flat());
   const [phase, setPhase] = useState(0);
 
@@ -75,7 +76,7 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
 
   return (
     <div className="viz">
-      <svg viewBox="0 0 360 210" role="img" aria-label="رسم متحرك لحساب محدِّدة الدرجة الثانية بالقطرين">
+      <svg viewBox="0 0 360 210" style={{ direction: 'ltr' }} role="img" aria-label="رسم متحرك لحساب محدِّدة الدرجة الثانية بالقطرين">
         {/* determinant bars */}
         <line x1="52" y1="22" x2="52" y2="188" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
         <line x1="308" y1="22" x2="308" y2="188" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
@@ -120,9 +121,18 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
       <div className="viz-caption" aria-live="polite">
         <p>{CAPTIONS[phase]}</p>
         {nums && (
-          <motion.div key={phase} initial={{ opacity: 0, transform: 'translateY(6px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ ease: EASE_OUT, duration: 0.3 }}>
-            {phase === 1 && <Tex>{`\\color{#0e7490}{${parsed[0]!.toTex()} \\times ${parsed[3]!.toTexParen()} = ${nums.main.toTex()}}`}</Tex>}
-            {phase === 2 && <Tex>{`\\color{#7c3aed}{${parsed[2]!.toTex()} \\times ${parsed[1]!.toTexParen()} = ${nums.other.toTex()}}`}</Tex>}
+          <motion.div
+            key={phase}
+            initial={{ opacity: 0, transform: 'translateY(6px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            transition={{ ease: EASE_OUT, duration: 0.3 }}
+          >
+            {phase === 1 && (
+              <Tex>{`\\color{#0e7490}{${parsed[0]!.toTex()} \\times ${parsed[3]!.toTexParen()} = ${nums.main.toTex()}}`}</Tex>
+            )}
+            {phase === 2 && (
+              <Tex>{`\\color{#7c3aed}{${parsed[2]!.toTex()} \\times ${parsed[1]!.toTexParen()} = ${nums.other.toTex()}}`}</Tex>
+            )}
             {phase === 3 && (
               <Tex>{`D = \\color{#0e7490}{${nums.main.toTex()}} - \\color{#7c3aed}{${nums.other.toTexParen()}} = \\mathbf{${nums.d.toTex()}}`}</Tex>
             )}
@@ -144,32 +154,40 @@ export function Det2Viz({ initial }: { initial: string[][] }) {
               من البداية
             </button>
           )}
-          <button type="button" className="btn btn-sm btn-soft" aria-label="الخطوة السابقة" onClick={() => go(phase - 1)} disabled={phase === 0}>
+          <button
+            type="button"
+            className="btn btn-sm btn-soft"
+            aria-label="الخطوة السابقة"
+            onClick={() => go(phase - 1)}
+            disabled={phase === 0}
+          >
             <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>
-        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="sr-only">غيّر عناصر المصفوفة</legend>
-          <div data-enter-group style={{ display: 'grid', gridTemplateColumns: 'repeat(2, auto)', gap: '0.35rem', direction: 'ltr' }}>
-            {raw.map((v, i) => (
-              <input
-                key={i}
-                className="mini-input"
-                aria-label={['a', 'b', 'c', 'd'][i]}
-                value={v}
-                enterKeyHint={i === 3 ? 'done' : 'next'}
-                onKeyDown={enterToNext}
-                aria-invalid={!Rational.parse(v)}
-                onChange={(e) => {
-                  const next = [...raw];
-                  next[i] = e.target.value;
-                  setRaw(next);
-                  setPhase(0);
-                }}
-              />
-            ))}
-          </div>
-        </fieldset>
+        {!fixed && (
+          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend className="sr-only">غيّر عناصر المصفوفة</legend>
+            <div data-enter-group style={{ display: 'grid', gridTemplateColumns: 'repeat(2, auto)', gap: '0.35rem', direction: 'ltr' }}>
+              {raw.map((v, i) => (
+                <input
+                  key={i}
+                  className="mini-input"
+                  aria-label={['a', 'b', 'c', 'd'][i]}
+                  value={v}
+                  enterKeyHint={i === 3 ? 'done' : 'next'}
+                  onKeyDown={enterToNext}
+                  aria-invalid={!Rational.parse(v)}
+                  onChange={(e) => {
+                    const next = [...raw];
+                    next[i] = e.target.value;
+                    setRaw(next);
+                    setPhase(0);
+                  }}
+                />
+              ))}
+            </div>
+          </fieldset>
+        )}
       </div>
     </div>
   );

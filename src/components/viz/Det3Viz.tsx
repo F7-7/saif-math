@@ -38,7 +38,8 @@ function segment(r0: number, c0: number, r1: number, c1: number) {
 
 const rnd = () => String(Math.floor(Math.random() * 19) - 9);
 
-export function Det3Viz({ initial, label }: { initial: string[][]; label: string }) {
+/** fixed: a book example, so there is no random-matrix button. */
+export function Det3Viz({ initial, label, fixed = false }: { initial: string[][]; label: string; fixed?: boolean }) {
   const [src, setSrc] = useState<{ m: string[][]; label: string }>({ m: initial, label });
   const M: Matrix = toMatrix(src.m);
   const res = det3Diagonal(M);
@@ -61,22 +62,24 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
 
   return (
     <div className="viz">
-      <div className="example-head" style={{ marginBottom: '0.25rem' }}>
-        <span className="tag book">{src.label}</span>
-        <button
-          type="button"
-          className="btn btn-sm btn-ghost"
-          onClick={() => {
-            setSrc({ m: [0, 1, 2].map(() => [rnd(), rnd(), rnd()]), label: 'مصفوفة عشوائية (إثرائي)' });
-            setPhase(0);
-          }}
-        >
-          <Shuffle size={16} aria-hidden="true" />
-          مصفوفة عشوائية
-        </button>
-      </div>
+      {!fixed && (
+        <div className="example-head" style={{ marginBottom: '0.25rem' }}>
+          <span className="tag book">{src.label}</span>
+          <button
+            type="button"
+            className="btn btn-sm btn-ghost"
+            onClick={() => {
+              setSrc({ m: [0, 1, 2].map(() => [rnd(), rnd(), rnd()]), label: 'مصفوفة عشوائية (إثرائي)' });
+              setPhase(0);
+            }}
+          >
+            <Shuffle size={16} aria-hidden="true" />
+            مصفوفة عشوائية
+          </button>
+        </div>
+      )}
 
-      <svg viewBox="0 0 520 264" role="img" aria-label="رسم متحرك لقاعدة الأقطار لحساب محدِّدة الدرجة الثالثة">
+      <svg viewBox="0 0 520 264" style={{ direction: 'ltr' }} role="img" aria-label="رسم متحرك لقاعدة الأقطار لحساب محدِّدة الدرجة الثالثة">
         <line x1="36" y1="24" x2="36" y2="240" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
         <line x1="305" y1="24" x2="305" y2="240" stroke="var(--navy-900)" strokeWidth="4" strokeLinecap="round" />
 
@@ -196,19 +199,20 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
 
       <div className="viz-caption" aria-live="polite">
         <p>{CAPTIONS[phase]}</p>
-        <motion.div key={`${phase}-${src.m.join()}`} initial={{ opacity: 0, transform: 'translateY(6px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ ease: EASE_OUT, duration: 0.3 }}>
+        <motion.div
+          key={`${phase}-${src.m.join()}`}
+          initial={{ opacity: 0, transform: 'translateY(6px)' }}
+          animate={{ opacity: 1, transform: 'translateY(0px)' }}
+          transition={{ ease: EASE_OUT, duration: 0.3 }}
+        >
           {activeDown >= 0 && (
             <Tex>{`\\color{#0891b2}{${prodTex(res.down[activeDown].factors)} = ${res.down[activeDown].value.toTex()}}`}</Tex>
           )}
           {phase === 5 && (
             <Tex>{`\\color{#0891b2}{${res.down.map((p) => p.value.toTexParen()).join(' + ')} = ${res.sumDown.toTex()}}`}</Tex>
           )}
-          {activeUp >= 0 && (
-            <Tex>{`\\color{#7c3aed}{${prodTex(res.up[activeUp].factors)} = ${res.up[activeUp].value.toTex()}}`}</Tex>
-          )}
-          {phase === 9 && (
-            <Tex>{`\\color{#7c3aed}{${res.up.map((p) => p.value.toTexParen()).join(' + ')} = ${res.sumUp.toTex()}}`}</Tex>
-          )}
+          {activeUp >= 0 && <Tex>{`\\color{#7c3aed}{${prodTex(res.up[activeUp].factors)} = ${res.up[activeUp].value.toTex()}}`}</Tex>}
+          {phase === 9 && <Tex>{`\\color{#7c3aed}{${res.up.map((p) => p.value.toTexParen()).join(' + ')} = ${res.sumUp.toTex()}}`}</Tex>}
           {phase === 10 && (
             <Tex>{`\\color{#0891b2}{${res.sumDown.toTex()}} - \\color{#7c3aed}{${res.sumUp.toTexParen()}} = \\mathbf{${res.value.toTex()}}`}</Tex>
           )}
@@ -228,7 +232,13 @@ export function Det3Viz({ initial, label }: { initial: string[][]; label: string
               من البداية
             </button>
           )}
-          <button type="button" className="btn btn-sm btn-soft" aria-label="الخطوة السابقة" onClick={() => go(phase - 1)} disabled={phase === 0}>
+          <button
+            type="button"
+            className="btn btn-sm btn-soft"
+            aria-label="الخطوة السابقة"
+            onClick={() => go(phase - 1)}
+            disabled={phase === 0}
+          >
             <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>

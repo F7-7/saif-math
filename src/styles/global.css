@@ -2895,12 +2895,6 @@ details.more[open] {
 .method-2 > * {
   min-width: 0;
 }
-@media (min-width: 900px) {
-  .method-2 {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-  }
-}
 .chip-sign {
   display: inline-grid;
   place-items: center;

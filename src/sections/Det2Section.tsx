@@ -43,7 +43,11 @@ export function Det2Section() {
                 <div>
                   <dt>بالرموز</dt>
                   <dd>
-                    <Tex block>{'\\begin{vmatrix} \\color{#0891b2}{a} & \\color{#7c3aed}{b} \\\\ \\color{#7c3aed}{c} & \\color{#0891b2}{d}\\end{vmatrix} = \\color{#0891b2}{ad} - \\color{#7c3aed}{cb}'}</Tex>
+                    <Tex block>
+                      {
+                        '\\begin{vmatrix} \\color{#0891b2}{a} & \\color{#7c3aed}{b} \\\\ \\color{#7c3aed}{c} & \\color{#0891b2}{d}\\end{vmatrix} = \\color{#0891b2}{ad} - \\color{#7c3aed}{cb}'
+                      }
+                    </Tex>
                   </dd>
                 </div>
                 <div>
@@ -80,27 +84,39 @@ export function Det2Section() {
                 <h4 style={{ marginBottom: '0.5rem' }}>
                   (a) <Tex>{vmatrix(toMatrix(EXAMPLE_1A))}</Tex>
                 </h4>
-                <StepByStep
-                  steps={ex1a.steps}
-                  result={
-                    <span className="result-pill">
-                      القيمة = <Tex>{ex1a.value.toTex()}</Tex>
-                    </span>
-                  }
-                />
+                <div className="stack">
+                  <Det2Viz initial={EXAMPLE_1A} fixed />
+                  <details className="more">
+                    <summary>الخطوات مكتوبة</summary>
+                    <StepByStep
+                      steps={ex1a.steps}
+                      result={
+                        <span className="result-pill">
+                          القيمة = <Tex>{ex1a.value.toTex()}</Tex>
+                        </span>
+                      }
+                    />
+                  </details>
+                </div>
               </div>
               <div>
                 <h4 style={{ marginBottom: '0.5rem' }}>
                   (b) <Tex>{vmatrix(toMatrix(EXAMPLE_1B))}</Tex>
                 </h4>
-                <StepByStep
-                  steps={ex1b.steps}
-                  result={
-                    <span className="result-pill">
-                      القيمة = <Tex>{ex1b.value.toTex()}</Tex>
-                    </span>
-                  }
-                />
+                <div className="stack">
+                  <Det2Viz initial={EXAMPLE_1B} fixed />
+                  <details className="more">
+                    <summary>الخطوات مكتوبة</summary>
+                    <StepByStep
+                      steps={ex1b.steps}
+                      result={
+                        <span className="result-pill">
+                          القيمة = <Tex>{ex1b.value.toTex()}</Tex>
+                        </span>
+                      }
+                    />
+                  </details>
+                </div>
               </div>
             </div>
           </div>

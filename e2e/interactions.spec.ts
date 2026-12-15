@@ -38,17 +38,24 @@ test('every in-page link points at an existing section', async ({ page }) => {
   expect(missing).toEqual([]);
 });
 
-test('worked example reveals step by step (Example 1a = 77)', async ({ page }) => {
-  const sec = page.locator('#det2');
-  await sec.scrollIntoViewIfNeeded();
-  const next = sec.getByRole('button', { name: 'الخطوة التالية' }).first();
-  await next.scrollIntoViewIfNeeded();
-  const steps = sec.locator('ol.steps').first().locator('> li');
+test('worked example: Example 1a is a drawing that reaches 77, written steps folded', async ({ page }) => {
+  const sec = page.locator('#det2 .panel');
+  const viz = sec.locator('.viz').first();
+  await viz.scrollIntoViewIfNeeded();
+  await expect(viz.locator('input')).toHaveCount(0); // book numbers are fixed
+  const step = viz.getByRole('button', { name: 'خطوة', exact: true });
+  for (let i = 0; i < 3; i++) await step.click();
+  await expect(viz.locator('.viz-caption annotation')).toContainText('77');
+  // the written steps are still there, under a button
+  const written = sec.locator('details.more').first();
+  await written.locator('summary').click();
+  const next = written.getByRole('button', { name: 'الخطوة التالية' });
+  const steps = written.locator('ol.steps > li');
   const before = await steps.count();
   await next.click();
   await expect(steps).toHaveCount(before + 1);
-  await sec.getByRole('button', { name: 'أظهر الحل كاملًا' }).first().click();
-  await expect(sec.locator('ol.steps').first()).toContainText('77');
+  await written.getByRole('button', { name: 'أظهر الحل كاملًا' }).click();
+  await expect(written.locator('ol.steps')).toContainText('77');
 });
 
 test('lesson is short: one question per section, five in practice, and a way to the solver', async ({ page }) => {
